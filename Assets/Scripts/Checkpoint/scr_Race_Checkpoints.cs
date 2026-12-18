@@ -28,6 +28,10 @@ public class scr_RaceCheckpoints : MonoBehaviour
     [SerializeField] private float timeToNextRace = 10.0f; // 10 seconds to next race
     [SerializeField]  private float timeToNextRaceCounter; // counter to decrement to next race
 
+    // check if first place completed, then start a timer down from 100 seconds, once this passes, go to next scene regardless as something is keeping the other racers
+    // from completing the race.
+    [SerializeField] private float timeToNextRaceAfterFirstPlace = 100.0f; // 100 seconds to next race after first place completed
+
     private void Awake()
     {
         //CheckpointScripts = new List<scr_Checkpoint>();
@@ -95,7 +99,6 @@ public class scr_RaceCheckpoints : MonoBehaviour
             //Debug.Log("Checkpoint missed: " + nextCheckpointIndex);
         }
 
-
     }
 
     /*
@@ -139,6 +142,23 @@ public class scr_RaceCheckpoints : MonoBehaviour
                 int nextSceneIndex = (UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex + 1) % UnityEngine.SceneManagement.SceneManager.sceneCountInBuildSettings;
                 UnityEngine.SceneManagement.SceneManager.LoadScene(nextSceneIndex);
 
+            }
+
+        }
+
+        // check if racer completion list is bigger than 0.
+        // this means someone has completed the race, so we start the timer to go to next race after first place completed
+        if (RacerCompletionOrder.Count > 0)
+        {
+            // decrement the timer to go to next race after first place completed
+            timeToNextRaceAfterFirstPlace -= Time.fixedDeltaTime;
+
+            // if the timer reaches zero or below, then we go to the next scene regardless of if the other racers completed the race or not.
+            if (timeToNextRaceAfterFirstPlace <= 0)
+            {
+                // go to next scene
+                int nextSceneIndex = (UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex + 1) % UnityEngine.SceneManagement.SceneManager.sceneCountInBuildSettings;
+                UnityEngine.SceneManagement.SceneManager.LoadScene(nextSceneIndex);
             }
 
         }

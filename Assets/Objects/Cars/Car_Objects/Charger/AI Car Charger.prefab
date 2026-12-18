@@ -10443,7 +10443,7 @@ MonoBehaviour:
   rayAngleForwardFLM: -7.5
   rayAngleForwardRFM: 22.5
   rayAngleForwardLFM: -22.5
-  brakeZoneTargetSpeedModifier: 1
+  brakeZoneTargetSpeedModifier: 0.95
 --- !u!114 &6405175567435454216
 MonoBehaviour:
   m_ObjectHideFlags: 0
