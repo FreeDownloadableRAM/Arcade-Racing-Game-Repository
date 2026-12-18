@@ -93,7 +93,7 @@ LightmapSettings:
     m_ExportTrainingData: 0
     m_TrainingDataDestination: TrainingData
     m_LightProbeSampleCountMultiplier: 4
-  m_LightingDataAsset: {fileID: 0}
+  m_LightingDataAsset: {fileID: 112000000, guid: 2d7c1c170e4090141908b3f17475b1c7, type: 2}
   m_LightingSettings: {fileID: 4890085278179872738, guid: c940065036e5d5b49ac48d5e9ac15455, type: 2}
 --- !u!196 &4
 NavMeshSettings:
@@ -2295,7 +2295,7 @@ Light:
   m_BounceIntensity: 1
   m_ColorTemperature: 5000
   m_UseColorTemperature: 0
-  m_BoundingSphereOverride: {x: 0.22017051, y: 3.7484626e+9, z: 2.9965768e+32, w: 1.8523599e+28}
+  m_BoundingSphereOverride: {x: 0.8013101, y: 0.021428823, z: 0.7249292, w: 0}
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
