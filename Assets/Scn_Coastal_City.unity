@@ -39556,8 +39556,8 @@ MeshRenderer:
   - {fileID: 2447198509331143577, guid: e0ac553c73718a741ac2f965ad5e092d, type: 3}
   - {fileID: 1692673837405189383, guid: e0ac553c73718a741ac2f965ad5e092d, type: 3}
   - {fileID: 3911203267030055321, guid: e0ac553c73718a741ac2f965ad5e092d, type: 3}
-  - {fileID: 2373153088327396550, guid: e0ac553c73718a741ac2f965ad5e092d, type: 3}
   - {fileID: 2100000, guid: 5d04ab8c29e31914096e6216369a4404, type: 2}
+  - {fileID: -3917474586974226894, guid: e0ac553c73718a741ac2f965ad5e092d, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
