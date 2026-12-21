@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 7f1351ae901ac8b45b1873b4db9b7ee7
+guid: 874261613050fad40ae3ed4b8ab0c6a1
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -25,7 +25,7 @@ TextureImporter:
   streamingMipmaps: 1
   streamingMipmapsPriority: 0
   vTOnly: 0
-  ignoreMipmapLimit: 0
+  ignoreMipmapLimit: 1
   grayScaleToAlpha: 0
   generateCubemap: 6
   cubemapConvolution: 0
