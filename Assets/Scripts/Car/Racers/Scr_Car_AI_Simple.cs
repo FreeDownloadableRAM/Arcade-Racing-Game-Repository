@@ -224,19 +224,19 @@ public class CarAISimple : MonoBehaviour
 
         if (aiDifficulty == "Easy")
         {
-            brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * 0.75f; // 75% of the original target speed
+            brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * 0.70f; // 70% of the original target speed
         }
         else if (aiDifficulty == "Normal")
         {
-            brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * 0.85f; // 85% of the original target speed
+            brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * 0.86f; // 86% of the original target speed
         }
         else if (aiDifficulty == "Hard")
         {
-            brakeZoneTargetSpeedModifier = 0.95f; // 95% of the original target speed
+            brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * 0.94f; // 94% of the original target speed
         }
         else if (aiDifficulty == "Expert")
         {
-            brakeZoneTargetSpeedModifier = 1f; // 100% of the original target speed
+            brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * 1.0f; // 100% of the original target speed
         }
 
     }
