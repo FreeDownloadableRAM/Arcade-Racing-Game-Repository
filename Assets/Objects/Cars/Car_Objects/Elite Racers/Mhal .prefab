@@ -20904,6 +20904,7 @@ GameObject:
   - component: {fileID: 1757571631980347679}
   - component: {fileID: 8894658511914461027}
   - component: {fileID: 8616796293536880085}
+  - component: {fileID: 982900684984630122}
   m_Layer: 9
   m_Name: 'Mhal '
   m_TagString: AI
@@ -21037,6 +21038,7 @@ MonoBehaviour:
   rayAngleForwardRFM: 22.5
   rayAngleForwardLFM: -22.5
   brakeZoneTargetSpeedModifier: 1.1
+  aiDifficulty: 
 --- !u!114 &3363188714663433930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21352,6 +21354,19 @@ MonoBehaviour:
   severeDamageStateParticles: {fileID: 3197034265862597224}
   carDestructionParticlesFlare: {fileID: 3159526474613010546}
   carDestructionParticlesDebris: {fileID: 6396418258623777496}
+--- !u!114 &982900684984630122
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7070330044011922815}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab1043d9b53d9244fa066765fe0fc282, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scr_RacerAIDifficultySetter
+  aiDifficulty: Easy
 --- !u!1 &7342319797063695228
 GameObject:
   m_ObjectHideFlags: 0

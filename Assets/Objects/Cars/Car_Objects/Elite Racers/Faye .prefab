@@ -27698,6 +27698,7 @@ GameObject:
   - component: {fileID: 7550414657709309667}
   - component: {fileID: 8714629035968231261}
   - component: {fileID: 48967472605119601}
+  - component: {fileID: 2325392485920436116}
   m_Layer: 9
   m_Name: 'Faye '
   m_TagString: AI
@@ -27831,6 +27832,7 @@ MonoBehaviour:
   rayAngleForwardRFM: 22.5
   rayAngleForwardLFM: -22.5
   brakeZoneTargetSpeedModifier: 1.12
+  aiDifficulty: 
 --- !u!114 &3653620838013033069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -28146,6 +28148,19 @@ MonoBehaviour:
   severeDamageStateParticles: {fileID: 6319894660281484136}
   carDestructionParticlesFlare: {fileID: 3843493270040576206}
   carDestructionParticlesDebris: {fileID: 3135747268998183166}
+--- !u!114 &2325392485920436116
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7898846416134247712}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab1043d9b53d9244fa066765fe0fc282, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scr_RacerAIDifficultySetter
+  aiDifficulty: Easy
 --- !u!1 &8232839586373636348
 GameObject:
   m_ObjectHideFlags: 0

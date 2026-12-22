@@ -93,6 +93,12 @@ public class Scr_Car_Health : MonoBehaviour
     // virtual camera 
     [SerializeField] private CinemachineCamera myVirtualCamera;
 
+    // get ai difficulty setter script component
+    Scr_RacerAIDifficultySetter scr_RacerAIDifficultySetter;
+
+    // private string aiDifficulty; // AI difficulty modifier, can be set externally
+    private string aiDifficulty;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -119,6 +125,12 @@ public class Scr_Car_Health : MonoBehaviour
         // get race progress script reference 
         scr_MyRaceProgress = GetComponent<scr_My_Race_Progress>();
 
+        // ai difficulty script modifier reference
+        scr_RacerAIDifficultySetter = GetComponent<Scr_RacerAIDifficultySetter>();
+
+        // set ai difficulty from the ai difficulty setter script component
+        aiDifficulty = scr_RacerAIDifficultySetter.GetAIDifficulty(); // Get the AI difficulty modifier from the script component
+
         // if this is an ai car, get its controller
         if (gameObject.CompareTag("AI"))
         {
@@ -127,6 +139,28 @@ public class Scr_Car_Health : MonoBehaviour
             // get original speed and acceleration values
             originalMaxSpeed = scr_CarControllerAI.getMaxSpeed();
             originalAcceleration = scr_CarControllerAI.getAcceleration();
+
+            // since this is an ai car, modify its health based on the ai difficulty modifier
+            // easier difficulty means lower health, harder difficulty means higher health, up to its original health value set in the inspector.
+            if (aiDifficulty == "Easy")
+            {
+                carHealth = Mathf.RoundToInt(carHealth * 0.75f); // reduce health by 25%
+
+            }
+            else if (aiDifficulty == "Normal")
+            {
+                carHealth = Mathf.RoundToInt(carHealth * 0.9f); // reduce health by 10%
+
+            }
+            else if (aiDifficulty == "Hard")
+            {
+                // car health remains the same as set in the inspector
+            }
+            else 
+            {
+                // expert
+                carHealth = Mathf.RoundToInt(carHealth * 1.15f); // increase health by 15%
+            }
 
         }
         if (gameObject.CompareTag("Player"))

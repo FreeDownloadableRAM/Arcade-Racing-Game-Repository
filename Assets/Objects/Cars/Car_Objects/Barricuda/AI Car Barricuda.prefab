@@ -17379,6 +17379,7 @@ GameObject:
   - component: {fileID: 4059527362529370905}
   - component: {fileID: 6659873231324399502}
   - component: {fileID: 1924366099284331882}
+  - component: {fileID: 8736571490408596733}
   m_Layer: 9
   m_Name: AI Car Barricuda
   m_TagString: AI
@@ -17512,6 +17513,7 @@ MonoBehaviour:
   rayAngleForwardRFM: 22.5
   rayAngleForwardLFM: -22
   brakeZoneTargetSpeedModifier: 1.08
+  aiDifficulty: Easy
 --- !u!114 &6843711052359585372
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17827,6 +17829,19 @@ MonoBehaviour:
   severeDamageStateParticles: {fileID: 5900543415680829883}
   carDestructionParticlesFlare: {fileID: 9110340738938602576}
   carDestructionParticlesDebris: {fileID: 4403875508535933263}
+--- !u!114 &8736571490408596733
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3277090143737135729}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab1043d9b53d9244fa066765fe0fc282, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scr_RacerAIDifficultySetter
+  aiDifficulty: Easy
 --- !u!1 &3466526297852321170
 GameObject:
   m_ObjectHideFlags: 0

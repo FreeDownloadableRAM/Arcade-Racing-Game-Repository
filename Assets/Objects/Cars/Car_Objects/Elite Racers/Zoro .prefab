@@ -23182,6 +23182,7 @@ GameObject:
   - component: {fileID: 4172769458865381059}
   - component: {fileID: 648867996077279477}
   - component: {fileID: 5829786424514260996}
+  - component: {fileID: 6895814745752078183}
   m_Layer: 9
   m_Name: 'Zoro '
   m_TagString: AI
@@ -23315,6 +23316,7 @@ MonoBehaviour:
   rayAngleForwardRFM: 22.5
   rayAngleForwardLFM: -22.5
   brakeZoneTargetSpeedModifier: 1.12
+  aiDifficulty: 
 --- !u!114 &6084985415964344334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23630,6 +23632,19 @@ MonoBehaviour:
   severeDamageStateParticles: {fileID: 3050377336720620950}
   carDestructionParticlesFlare: {fileID: 5762340139862049225}
   carDestructionParticlesDebris: {fileID: 6881954152562452136}
+--- !u!114 &6895814745752078183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7600793876244483684}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab1043d9b53d9244fa066765fe0fc282, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scr_RacerAIDifficultySetter
+  aiDifficulty: Easy
 --- !u!1 &7661423719869940947
 GameObject:
   m_ObjectHideFlags: 0

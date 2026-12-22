@@ -21,11 +21,20 @@ public class Scr_Car_Pathfinder : MonoBehaviour
     // pathfinding calculation frequency
     private float pathFindRecalculateTimer;
 
+    // get ai difficulty setter script component
+    private Scr_RacerAIDifficultySetter scrRacerAIDifficultySetter;
+
+    private string aiDifficulty; // AI difficulty modifier, can be set externally
+
+    private float pathfindingRecalculationInterval; // Interval for pathfinding recalculation based on AI difficulty
+
     private void Awake()
     {
         carTargetHandler = GetComponent<scr_Car_Target_Handler>();
 
-        
+        // get racer ai difficulty setter script component
+        scrRacerAIDifficultySetter = GetComponent<Scr_RacerAIDifficultySetter>(); // Get the AI difficulty setter script component
+
     }
 
     void Start() 
@@ -42,8 +51,33 @@ public class Scr_Car_Pathfinder : MonoBehaviour
             endtarget = GetComponent<Transform>();
         }
 
-        pathFindRecalculateTimer = 6f;
+        // get ai difficulty from the ai difficulty setter script component
+        aiDifficulty = scrRacerAIDifficultySetter.GetAIDifficulty(); // Get the AI difficulty modifier from the script component
 
+        // set pathfinding recalculation timer based on ai difficulty
+        // easier difficulty means slower pathfinding recalculation, harder difficulty means faster pathfinding recalculation
+        // lower the difficulty, the higher the timer, the slower the pathfinding recalculation
+
+        if (aiDifficulty == "Easy")
+        {
+            pathFindRecalculateTimer = 9f;
+        }
+        else if (aiDifficulty == "Normal") 
+        {
+            pathFindRecalculateTimer = 8f;
+        }
+        else if (aiDifficulty == "Hard")
+        {
+            pathFindRecalculateTimer = 7f;
+        }
+        else
+        {
+            // expert
+            pathFindRecalculateTimer = 6f;
+        }
+
+        // set pathfinding recalculation equal to recalculate timer 
+        pathfindingRecalculationInterval = pathFindRecalculateTimer;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -59,11 +93,9 @@ public class Scr_Car_Pathfinder : MonoBehaviour
         {
             SetTarget();
 
-            pathFindRecalculateTimer = 5f;
+            pathFindRecalculateTimer = pathfindingRecalculationInterval;
         }
 
-            
-        
     }
 
     void SetTarget() 

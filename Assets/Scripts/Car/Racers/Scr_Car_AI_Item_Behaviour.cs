@@ -68,6 +68,11 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
 
     int orbitalRayFireAttempts = 0;
 
+    // get ai difficulty setter script component
+    private Scr_RacerAIDifficultySetter scrRacerAIDifficultySetter;
+
+    private string aiDifficulty; // AI difficulty modifier, can be set externally
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -99,6 +104,12 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
 
         // set racer to this game object
         Racer = gameObject;
+
+        // get racer ai difficulty setter script component
+        scrRacerAIDifficultySetter = GetComponent<Scr_RacerAIDifficultySetter>(); // Get the AI difficulty setter script component
+
+        // get ai difficulty from the ai difficulty setter script component
+        aiDifficulty = scrRacerAIDifficultySetter.GetAIDifficulty(); // Get the AI difficulty modifier from the script component
     }
 
     // Update is called once per frame

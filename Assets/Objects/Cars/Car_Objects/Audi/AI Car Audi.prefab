@@ -23108,6 +23108,7 @@ GameObject:
   - component: {fileID: 6909969521866031404}
   - component: {fileID: 8560540795420829504}
   - component: {fileID: 705953301865758344}
+  - component: {fileID: 6100272438805204997}
   m_Layer: 9
   m_Name: AI Car Audi
   m_TagString: AI
@@ -23241,6 +23242,7 @@ MonoBehaviour:
   rayAngleForwardRFM: 22.5
   rayAngleForwardLFM: -22.5
   brakeZoneTargetSpeedModifier: 1.06
+  aiDifficulty: 
 --- !u!114 &3626805631387557091
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23556,6 +23558,19 @@ MonoBehaviour:
   severeDamageStateParticles: {fileID: 3826382037033461889}
   carDestructionParticlesFlare: {fileID: 8148771809616925284}
   carDestructionParticlesDebris: {fileID: 7856529709425441940}
+--- !u!114 &6100272438805204997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7413607822981513379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab1043d9b53d9244fa066765fe0fc282, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scr_RacerAIDifficultySetter
+  aiDifficulty: Easy
 --- !u!1 &7561270281891008651
 GameObject:
   m_ObjectHideFlags: 0

@@ -134,6 +134,11 @@ public class scr_Car_Target_Handler : MonoBehaviour
     // chase target game object.
     private GameObject chaseTarget;
 
+    // get ai difficulty setter script component
+    private Scr_RacerAIDifficultySetter scrRacerAIDifficultySetter;
+
+    private String aiDifficulty; // AI difficulty modifier, can be set externally
+
     private void Awake()
     {
         // get your race progress script
@@ -150,6 +155,9 @@ public class scr_Car_Target_Handler : MonoBehaviour
             obstacleMask = LayerMask.GetMask("Obstacles", "Terrain");
         }
 
+        // get racer ai difficulty setter script component
+        scrRacerAIDifficultySetter = GetComponent<Scr_RacerAIDifficultySetter>(); // Get the AI difficulty setter script component
+
         // get item handler script
         itemHandler = GetComponent<Scr_Item_Handler>();
 
@@ -162,6 +170,9 @@ public class scr_Car_Target_Handler : MonoBehaviour
 
         // set racer to this game object
         Racer = gameObject;
+
+        // get ai difficulty from the ai difficulty setter script component
+        aiDifficulty = scrRacerAIDifficultySetter.GetAIDifficulty(); // Get the AI difficulty modifier from the script component
     }
 
     private void Start()

@@ -47,7 +47,11 @@ public class CarControllerAI : MonoBehaviour
     // get car ai script to know if we are on offroad terrain
     private CarAISimple carAiScript;
 
-    
+    // get ai difficulty setter script component
+    private Scr_RacerAIDifficultySetter scrRacerAIDifficultySetter;
+
+    private string aiDifficulty; // AI difficulty modifier, can be set externally
+
     void Start()
     {
         carRb = GetComponent<Rigidbody>();
@@ -60,6 +64,11 @@ public class CarControllerAI : MonoBehaviour
         // get car ai script component
         carAiScript = GetComponent<CarAISimple>();
 
+        // get racer ai difficulty setter script component
+        scrRacerAIDifficultySetter = GetComponent<Scr_RacerAIDifficultySetter>(); // Get the AI difficulty setter script component
+
+        // get ai difficulty from the ai difficulty setter script component
+        aiDifficulty = scrRacerAIDifficultySetter.GetAIDifficulty(); // Get the AI difficulty modifier from the script component
     }
 
     void Update()

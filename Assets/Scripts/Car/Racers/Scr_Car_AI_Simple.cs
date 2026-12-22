@@ -167,6 +167,13 @@ public class CarAISimple : MonoBehaviour
     // get race progress script component
     private scr_My_Race_Progress scrMyRaceProgress;
 
+    // AI difficulty modifier
+    // Easy, Normal, Hard, Expert
+    [SerializeField] private string aiDifficulty; // AI difficulty modifier, can be set externally
+
+    // get ai difficulty setter script component
+    private Scr_RacerAIDifficultySetter scrRacerAIDifficultySetter;
+
     private void Awake()
     {
         carControllerAI = GetComponent<CarControllerAI>();
@@ -187,7 +194,9 @@ public class CarAISimple : MonoBehaviour
 
         offroadTerrainLayerMask = LayerMask.GetMask("Terrain"); // Layer mask for offroad terrain detection
 
-        
+        // get racer ai difficulty setter script component
+        scrRacerAIDifficultySetter = GetComponent<Scr_RacerAIDifficultySetter>(); // Get the AI difficulty setter script component
+
         // straight ray is already handled with raySteerAround, so we only need to create the angled rays here
         // create rays for the right side
         for (int i = 1; i <= raySteerAroundNumberOfAngleIncrements; i++)
@@ -208,6 +217,27 @@ public class CarAISimple : MonoBehaviour
             Debug.DrawRay(carOrigin, direction * steerVisionDistance, Color.blue); // Debug draw the right ray in blue
         }
 
+        // alter break target speed based on difficulty
+        // lower difficulty = lower break target speed, higher difficulty = higher break target speed, closer to its original
+
+        aiDifficulty = scrRacerAIDifficultySetter.GetAIDifficulty(); // Get the AI difficulty from the Scr_RacerAIDifficultySetter script
+
+        if (aiDifficulty == "Easy")
+        {
+            brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * 0.75f; // 75% of the original target speed
+        }
+        else if (aiDifficulty == "Normal")
+        {
+            brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * 0.85f; // 85% of the original target speed
+        }
+        else if (aiDifficulty == "Hard")
+        {
+            brakeZoneTargetSpeedModifier = 0.95f; // 95% of the original target speed
+        }
+        else if (aiDifficulty == "Expert")
+        {
+            brakeZoneTargetSpeedModifier = 1f; // 100% of the original target speed
+        }
 
     }
 

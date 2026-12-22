@@ -25750,6 +25750,7 @@ GameObject:
   - component: {fileID: 3295202474120827248}
   - component: {fileID: 6348342841172480095}
   - component: {fileID: 994526324536119316}
+  - component: {fileID: 5422924236301056602}
   m_Layer: 9
   m_Name: 'Ghost '
   m_TagString: AI
@@ -25883,6 +25884,7 @@ MonoBehaviour:
   rayAngleForwardRFM: 22.5
   rayAngleForwardLFM: -22.5
   brakeZoneTargetSpeedModifier: 1.12
+  aiDifficulty: 
 --- !u!114 &4631838003133752873
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -26198,6 +26200,19 @@ MonoBehaviour:
   severeDamageStateParticles: {fileID: 732206227860942166}
   carDestructionParticlesFlare: {fileID: 7970457835734601168}
   carDestructionParticlesDebris: {fileID: 8892251966978097777}
+--- !u!114 &5422924236301056602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9067029245535792794}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ab1043d9b53d9244fa066765fe0fc282, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Scr_RacerAIDifficultySetter
+  aiDifficulty: Easy
 --- !u!1 &9159114466543904219
 GameObject:
   m_ObjectHideFlags: 0
