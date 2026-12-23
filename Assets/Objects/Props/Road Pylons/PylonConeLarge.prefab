@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 2587739158467350502}
   - component: {fileID: 3131184925465897581}
   - component: {fileID: 8073546180056772897}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: Colliders
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -153,7 +153,7 @@ GameObject:
   - component: {fileID: 5039665257709978344}
   - component: {fileID: 3251674921232171284}
   - component: {fileID: 1965743013800710233}
-  m_Layer: 0
+  m_Layer: 10
   m_Name: PylonConeLarge
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -233,6 +233,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!54 &1965743013800710233
 Rigidbody:

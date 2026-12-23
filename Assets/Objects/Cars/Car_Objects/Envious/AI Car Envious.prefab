@@ -10369,9 +10369,9 @@ MonoBehaviour:
   raySteerAroundNumberOfAngleIncrements: 24
   steeringAngleThreshold: 5
   obstacleVisionDistance: 1
-  obstacleBaseVisionDistance: 3
+  obstacleBaseVisionDistance: 3.25
   obstacleMinVisionDistance: 5
-  obstacleMaxVisionDistance: 8
+  obstacleMaxVisionDistance: 9.25
   obstacleReverseVisionDistance: 0
   obstacleReverseBaseVisionDistance: 1
   obstacleReverseMinVisionDistance: 3.75
@@ -10641,8 +10641,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scr_Item_Handler
   itemHeld: 
-  rocketSpawnOffset: 5.25
-  rocketSpawnHeightOffset: 1
+  rocketSpawnOffset: 5.75
+  rocketSpawnHeightOffset: 1.75
   laserItemPrefab: {fileID: 238546991540539590, guid: 923e231d5cd2c4643bc13012678faa4c, type: 3}
   rocketItemPrefab: {fileID: 6007389463334106660, guid: 6cee495441d5ab9458bfe54e5ab7f2f4, type: 3}
   missileItemPrefab: {fileID: 5632438409398279603, guid: a2bbede836595ae4c84808555af05a4f, type: 3}
@@ -15851,7 +15851,7 @@ MeshRenderer:
   - {fileID: -3122131912354661578, guid: 4df611d2831eae04cb0b69489ecfa8dd, type: 3}
   - {fileID: 2100000, guid: 0527cb3c794efb846a0648cf79b2afaf, type: 2}
   - {fileID: -3558440424246436353, guid: 4df611d2831eae04cb0b69489ecfa8dd, type: 3}
-  - {fileID: 2126664201206619679, guid: 4df611d2831eae04cb0b69489ecfa8dd, type: 3}
+  - {fileID: 2100000, guid: e249bf34a3226894881d77846adad59f, type: 2}
   - {fileID: -2853972786891683098, guid: 4df611d2831eae04cb0b69489ecfa8dd, type: 3}
   - {fileID: 2779821970016805477, guid: 4df611d2831eae04cb0b69489ecfa8dd, type: 3}
   - {fileID: -992005537171926351, guid: 4df611d2831eae04cb0b69489ecfa8dd, type: 3}

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5063826717356615837}
-  m_Layer: 0
+  m_Layer: 24
   m_Name: Wheel A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -43,7 +43,7 @@ GameObject:
   - component: {fileID: 853264230997597739}
   - component: {fileID: 5195011575808425435}
   - component: {fileID: 5532540284921351782}
-  m_Layer: 0
+  m_Layer: 24
   m_Name: Mesh Wheel A Type 0.18z offset for middle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -123,4 +123,5 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}

@@ -10378,7 +10378,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxAcceleration: 194
-  brakeAcceleration: 162
+  brakeAcceleration: 178
   turnSensitivity: 1
   maxSteerAngle: 45
   _centerOfMass: {x: 0, y: 0, z: 0}
@@ -10444,7 +10444,7 @@ MonoBehaviour:
   rayAngleForwardFLM: -7.5
   rayAngleForwardRFM: 22.5
   rayAngleForwardLFM: -22.5
-  brakeZoneTargetSpeedModifier: 0.95
+  brakeZoneTargetSpeedModifier: 0.9
   aiDifficulty: 
 --- !u!114 &6405175567435454216
 MonoBehaviour:
@@ -10665,8 +10665,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   wheelL: {fileID: 8196787838229869186}
   wheelR: {fileID: 3785501093982351789}
-  AntiRollBarForce: 8500
-  downwardForce: 7.25
+  AntiRollBarForce: 11500
+  downwardForce: 7.75
 --- !u!114 &569309697212960732
 MonoBehaviour:
   m_ObjectHideFlags: 0

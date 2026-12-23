@@ -199,6 +199,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1485163
 MeshFilter:
@@ -444,6 +445,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &53546596
 MeshFilter:
@@ -533,6 +535,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &57354731
 MeshFilter:
@@ -590,6 +593,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1787383790850688757, guid: 2e322250257575b47becbf4b0ff10962, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
+      objectReference: {fileID: 0}
     - target: {fileID: 4619600742530734459, guid: 2e322250257575b47becbf4b0ff10962, type: 3}
       propertyPath: m_Name
       value: Karbuli Palau (Elite Racer)
@@ -597,7 +604,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1126105505752854180, guid: 2e322250257575b47becbf4b0ff10962, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 4354468478383240976, guid: 2e322250257575b47becbf4b0ff10962, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 2e322250257575b47becbf4b0ff10962, type: 3}
 --- !u!4 &96723000 stripped
 Transform:
@@ -703,12 +716,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3277090143737135729, guid: 797611bf18a8f044e9e3198f68e930bf, type: 3}
       propertyPath: m_Name
-      value: AI Car Barricuda
+      value: Nice
+      objectReference: {fileID: 0}
+    - target: {fileID: 8736571490408596733, guid: 797611bf18a8f044e9e3198f68e930bf, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1911345047168429582, guid: 797611bf18a8f044e9e3198f68e930bf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2974876931457333178, guid: 797611bf18a8f044e9e3198f68e930bf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 797611bf18a8f044e9e3198f68e930bf, type: 3}
 --- !u!4 &120903261 stripped
 Transform:
@@ -819,14 +842,14 @@ Light:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 148338282}
   m_Enabled: 1
-  serializedVersion: 11
+  serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Intensity: 0.1
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
-  m_CookieSize: 10
+  m_CookieSize2D: {x: 10, y: 10}
   m_Shadows:
     m_Type: 1
     m_Resolution: -1
@@ -871,7 +894,7 @@ Light:
   m_UseBoundingSphereOverride: 0
   m_UseViewFrustumForShadowCasterCull: 1
   m_ForceVisible: 0
-  m_ShadowRadius: 0
+  m_ShapeRadius: 0
   m_ShadowAngle: 8
   m_LightUnit: 1
   m_LuxAtDistance: 1
@@ -1186,7 +1209,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &189850422
 GameObject:
   m_ObjectHideFlags: 0
@@ -1263,7 +1286,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &189850426
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1323,6 +1346,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &189850428
 MeshFilter:
@@ -1386,7 +1410,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &216378412
 GameObject:
   m_ObjectHideFlags: 0
@@ -1467,6 +1491,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &216378415
 MeshFilter:
@@ -1556,6 +1581,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &228616649
 MeshFilter:
@@ -1723,6 +1749,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &250529242
 MeshFilter:
@@ -1960,7 +1987,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!65 &264827911
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -2093,14 +2120,24 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[3]'
       value: 
       objectReference: {fileID: 2100000, guid: 63ba048218cb83f4a91a85f85cc26693, type: 2}
+    - target: {fileID: 6191232534838917347, guid: 9dc1929beef8a544cb1a3cb123713435, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
+      objectReference: {fileID: 0}
     - target: {fileID: 7349231028511848239, guid: 9dc1929beef8a544cb1a3cb123713435, type: 3}
       propertyPath: m_Name
-      value: AI Car Basic
+      value: Barry
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2384000585625644697, guid: 9dc1929beef8a544cb1a3cb123713435, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 1358749093469599533, guid: 9dc1929beef8a544cb1a3cb123713435, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 9dc1929beef8a544cb1a3cb123713435, type: 3}
 --- !u!4 &270954971 stripped
 Transform:
@@ -2261,7 +2298,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &311176198
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2321,6 +2358,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &311176200
 MeshFilter:
@@ -2410,6 +2448,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &317016465
 MeshFilter:
@@ -2499,6 +2538,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &330105357
 MeshFilter:
@@ -2562,7 +2602,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &358808074
 GameObject:
   m_ObjectHideFlags: 0
@@ -2643,6 +2683,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &358808077
 MeshFilter:
@@ -2706,7 +2747,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &385161293
 GameObject:
   m_ObjectHideFlags: 0
@@ -2987,6 +3028,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &426080248
 MeshFilter:
@@ -3403,7 +3445,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &518911063
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3463,6 +3505,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &518911065
 MeshFilter:
@@ -3552,6 +3595,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &519714857
 MeshFilter:
@@ -3609,6 +3653,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6895814745752078183, guid: cd8047e671fcdea459835b9238be3281, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
+      objectReference: {fileID: 0}
     - target: {fileID: 7600793876244483684, guid: cd8047e671fcdea459835b9238be3281, type: 3}
       propertyPath: m_Name
       value: Zoro (Elite Racer)
@@ -3616,7 +3664,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1230658658128909156, guid: cd8047e671fcdea459835b9238be3281, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2511523668604078800, guid: cd8047e671fcdea459835b9238be3281, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: cd8047e671fcdea459835b9238be3281, type: 3}
 --- !u!4 &523116663 stripped
 Transform:
@@ -3699,7 +3753,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &539195804
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3759,6 +3813,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &539195806
 MeshFilter:
@@ -3844,7 +3899,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &540037737
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3904,6 +3959,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &540037739
 MeshFilter:
@@ -4025,6 +4081,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &556553599
 MeshFilter:
@@ -4114,6 +4171,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &576518664
 MeshFilter:
@@ -4285,6 +4343,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &616085347
 MeshFilter:
@@ -4374,6 +4433,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &639197950
 MeshFilter:
@@ -4463,6 +4523,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &656266637
 MeshFilter:
@@ -4526,7 +4587,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &677425635
 GameObject:
   m_ObjectHideFlags: 0
@@ -4607,6 +4668,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &677425638
 MeshFilter:
@@ -4682,7 +4744,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8820290928550384389, guid: 16e827b3875e2734e95da8cd39716acc, type: 3}
       propertyPath: targetSpeed
-      value: 46
+      value: 48
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -4910,6 +4972,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &759184554
 MeshFilter:
@@ -4953,6 +5016,10 @@ MonoBehaviour:
   Racers: []
   RacerCompletionOrder: []
   numOfLaps: 3
+  racerCompletionTimes: []
+  timeToNextRace: 10
+  timeToNextRaceCounter: 0
+  timeToNextRaceAfterFirstPlace: 100
 --- !u!4 &763878743
 Transform:
   m_ObjectHideFlags: 0
@@ -5004,7 +5071,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3954511868323090774, guid: 2a8d5b0fa50ed994c86c40c30a5d4a55, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 101.93595
+      value: 100.985954
       objectReference: {fileID: 0}
     - target: {fileID: 3954511868323090774, guid: 2a8d5b0fa50ed994c86c40c30a5d4a55, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5020,7 +5087,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6830109477091446264, guid: 2a8d5b0fa50ed994c86c40c30a5d4a55, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 101.93595
+      value: 100.985954
       objectReference: {fileID: 0}
     - target: {fileID: 6830109477091446264, guid: 2a8d5b0fa50ed994c86c40c30a5d4a55, type: 3}
       propertyPath: m_LocalPosition.z
@@ -5241,7 +5308,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &815380603
 GameObject:
   m_ObjectHideFlags: 0
@@ -5326,7 +5393,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!65 &817287452
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -5636,6 +5703,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &834445361
 MeshFilter:
@@ -5757,9 +5825,13 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[1]'
       value: 
       objectReference: {fileID: 2100000, guid: 8ffef320fa32807438a0a32fd12e6b91, type: 2}
+    - target: {fileID: 1577469015967015107, guid: 760c4789bb2bc5a498ca3d9e53552118, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
+      objectReference: {fileID: 0}
     - target: {fileID: 1875379348055161399, guid: 760c4789bb2bc5a498ca3d9e53552118, type: 3}
       propertyPath: m_Name
-      value: AI Car Ferocity
+      value: Chiko
       objectReference: {fileID: 0}
     - target: {fileID: 6650399492707001059, guid: 760c4789bb2bc5a498ca3d9e53552118, type: 3}
       propertyPath: m_LocalPosition.x
@@ -5891,6 +5963,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &862928238
 MeshFilter:
@@ -6076,7 +6149,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &879071225
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6136,6 +6209,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &879071227
 MeshFilter:
@@ -6153,6 +6227,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 269778283}
     m_Modifications:
+    - target: {fileID: 4257421694162104574, guid: 4fedb22728f7698458cecf6c8cc83e09, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
+      objectReference: {fileID: 0}
     - target: {fileID: 6162462679526390850, guid: 4fedb22728f7698458cecf6c8cc83e09, type: 3}
       propertyPath: m_Name
       value: Voltage (Elite Racer)
@@ -6200,7 +6278,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3530381279134394355, guid: 4fedb22728f7698458cecf6c8cc83e09, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 229960583801683527, guid: 4fedb22728f7698458cecf6c8cc83e09, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 4fedb22728f7698458cecf6c8cc83e09, type: 3}
 --- !u!4 &937243483 stripped
 Transform:
@@ -6287,6 +6371,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &941311619
 MeshFilter:
@@ -6550,7 +6635,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &960214739
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6610,6 +6695,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &960214741
 MeshFilter:
@@ -6699,6 +6785,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &975491196
 MeshFilter:
@@ -6788,6 +6875,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &978401922
 MeshFilter:
@@ -6851,7 +6939,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &1010608999
 GameObject:
   m_ObjectHideFlags: 0
@@ -6932,6 +7020,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1010609002
 MeshFilter:
@@ -7021,6 +7110,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1013986203
 MeshFilter:
@@ -7110,6 +7200,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1022549092
 MeshFilter:
@@ -7195,7 +7286,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &1029960764
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7255,6 +7346,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1029960766
 MeshFilter:
@@ -7478,6 +7570,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1053488191
 MeshFilter:
@@ -7563,7 +7656,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &1058657889
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7623,6 +7716,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1058657891
 MeshFilter:
@@ -7708,7 +7802,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &1080999177
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7768,6 +7862,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1080999179
 MeshFilter:
@@ -7922,6 +8017,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1174486070
 MeshFilter:
@@ -8063,7 +8159,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &1198040662
 GameObject:
   m_ObjectHideFlags: 0
@@ -8140,7 +8236,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &1198040666
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8200,6 +8296,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1198040668
 MeshFilter:
@@ -8289,6 +8386,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1213470095
 MeshFilter:
@@ -8351,7 +8449,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!23 &1213989490
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -8399,6 +8497,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1213989491
 MeshFilter:
@@ -8488,6 +8587,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1243439549
 MeshFilter:
@@ -8577,6 +8677,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1251756801
 MeshFilter:
@@ -8666,6 +8767,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1275808848
 MeshFilter:
@@ -8833,6 +8935,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1312340659
 MeshFilter:
@@ -9122,6 +9225,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1338764906
 MeshFilter:
@@ -9353,7 +9457,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8820290928550384389, guid: 16e827b3875e2734e95da8cd39716acc, type: 3}
       propertyPath: targetSpeed
-      value: 43
+      value: 44
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -9445,6 +9549,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1417928829
 MeshFilter:
@@ -9534,6 +9639,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1420877216
 MeshFilter:
@@ -9692,6 +9798,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1442791087
 MeshFilter:
@@ -9781,6 +9888,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1451528760
 MeshFilter:
@@ -9870,6 +9978,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1464298980
 MeshFilter:
@@ -9955,7 +10064,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &1472974276
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10015,6 +10124,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1472974278
 MeshFilter:
@@ -10104,6 +10214,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1479479010
 MeshFilter:
@@ -10193,6 +10304,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1483619173
 MeshFilter:
@@ -10210,6 +10322,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 269778283}
     m_Modifications:
+    - target: {fileID: 1015418281226107095, guid: 47f91347dab41904fb85f3420baaba7e, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
+      objectReference: {fileID: 0}
     - target: {fileID: 5577344327858020454, guid: 47f91347dab41904fb85f3420baaba7e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 10.1
@@ -10252,12 +10368,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8728967162058300250, guid: 47f91347dab41904fb85f3420baaba7e, type: 3}
       propertyPath: m_Name
-      value: AI Car Fury
+      value: Olivia
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7365403238239089397, guid: 47f91347dab41904fb85f3420baaba7e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6195193626384476993, guid: 47f91347dab41904fb85f3420baaba7e, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 47f91347dab41904fb85f3420baaba7e, type: 3}
 --- !u!4 &1494384890 stripped
 Transform:
@@ -10344,6 +10466,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1537932226
 MeshFilter:
@@ -10407,7 +10530,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &1542437546
 GameObject:
   m_ObjectHideFlags: 0
@@ -10488,6 +10611,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1542437549
 MeshFilter:
@@ -10577,6 +10701,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1554861224
 MeshFilter:
@@ -10637,7 +10762,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &1568628553
 GameObject:
   m_ObjectHideFlags: 0
@@ -10692,7 +10817,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &1570000513
 GameObject:
   m_ObjectHideFlags: 0
@@ -10818,6 +10943,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1622678403
 MeshFilter:
@@ -10985,6 +11111,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1643796517
 MeshFilter:
@@ -11074,6 +11201,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1660231094
 MeshFilter:
@@ -11159,7 +11287,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &1677213847
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11219,6 +11347,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1677213849
 MeshFilter:
@@ -11316,7 +11445,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1001 &1703122295
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11325,6 +11454,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 269778283}
     m_Modifications:
+    - target: {fileID: 1840376940416134330, guid: 09c0201fca5fe8f428f146ececa5fb07, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
+      objectReference: {fileID: 0}
     - target: {fileID: 3038179451851124518, guid: 09c0201fca5fe8f428f146ececa5fb07, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
@@ -11335,7 +11468,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: d94f8298ad1260549975bb5245a12509, type: 2}
     - target: {fileID: 5564002255649419388, guid: 09c0201fca5fe8f428f146ececa5fb07, type: 3}
       propertyPath: m_Name
-      value: AI Car Vectra
+      value: Vikki
       objectReference: {fileID: 0}
     - target: {fileID: 6590599694399668248, guid: 09c0201fca5fe8f428f146ececa5fb07, type: 3}
       propertyPath: m_LocalPosition.x
@@ -11380,7 +11513,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1439198201967510501, guid: 09c0201fca5fe8f428f146ececa5fb07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2321495504678951505, guid: 09c0201fca5fe8f428f146ececa5fb07, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 09c0201fca5fe8f428f146ececa5fb07, type: 3}
 --- !u!4 &1703122296 stripped
 Transform:
@@ -11545,6 +11684,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1725133334
 MeshFilter:
@@ -11708,7 +11848,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &1764574648
 GameObject:
   m_ObjectHideFlags: 0
@@ -11789,6 +11929,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1764574651
 MeshFilter:
@@ -11809,6 +11950,10 @@ PrefabInstance:
     - target: {fileID: 3923979262892800925, guid: aa47e9108010d1e49b25dd863b359543, type: 3}
       propertyPath: m_Name
       value: Maria (Elite Racer)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5144912730324555001, guid: aa47e9108010d1e49b25dd863b359543, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
       objectReference: {fileID: 0}
     - target: {fileID: 5222464083170389679, guid: aa47e9108010d1e49b25dd863b359543, type: 3}
       propertyPath: m_LocalPosition.x
@@ -11853,7 +11998,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1995319243825863218, guid: aa47e9108010d1e49b25dd863b359543, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2917867160041964422, guid: aa47e9108010d1e49b25dd863b359543, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: aa47e9108010d1e49b25dd863b359543, type: 3}
 --- !u!4 &1777821317 stripped
 Transform:
@@ -11914,7 +12065,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &1832237379
 GameObject:
   m_ObjectHideFlags: 0
@@ -12095,6 +12246,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1832829430
 MeshFilter:
@@ -12184,6 +12336,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1875307716
 MeshFilter:
@@ -12317,6 +12470,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1917722701
 MeshFilter:
@@ -12484,6 +12638,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1923381169
 MeshFilter:
@@ -12573,6 +12728,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1925844891
 MeshFilter:
@@ -12636,7 +12792,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1001 &1927349967
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12689,10 +12845,20 @@ PrefabInstance:
       propertyPath: m_Name
       value: Vasquez (Elite Racer)
       objectReference: {fileID: 0}
+    - target: {fileID: 8447917903503551362, guid: b1b206d3d0fada8439d98fe51f4e35af, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1203481142932322778, guid: b1b206d3d0fada8439d98fe51f4e35af, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 2557212558959648878, guid: b1b206d3d0fada8439d98fe51f4e35af, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: b1b206d3d0fada8439d98fe51f4e35af, type: 3}
 --- !u!4 &1927349968 stripped
 Transform:
@@ -12753,7 +12919,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &1956261055
 GameObject:
   m_ObjectHideFlags: 0
@@ -12834,6 +13000,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &1956261058
 MeshFilter:
@@ -12933,7 +13100,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &2004290730
 GameObject:
   m_ObjectHideFlags: 0
@@ -12988,7 +13155,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &2015722278
 GameObject:
   m_ObjectHideFlags: 0
@@ -13069,6 +13236,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &2015722281
 MeshFilter:
@@ -13132,7 +13300,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &2050714765
 GameObject:
   m_ObjectHideFlags: 0
@@ -13187,7 +13355,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!1 &2063732525
 GameObject:
   m_ObjectHideFlags: 0
@@ -13268,6 +13436,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &2063732528
 MeshFilter:
@@ -13331,7 +13500,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &2064701734
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13470,7 +13639,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!114 &2093634062
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13530,6 +13699,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!33 &2093634064
 MeshFilter:
@@ -13547,63 +13717,73 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 269778283}
     m_Modifications:
-    - target: {fileID: 4909481998207426382, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+    - target: {fileID: 886428011640355842, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
       propertyPath: m_Name
-      value: Player Car MacRaren
+      value: Jeff
       objectReference: {fileID: 0}
-    - target: {fileID: 5795001670072291329, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+    - target: {fileID: 5691695388314780901, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
+      objectReference: {fileID: 0}
+    - target: {fileID: 7666182576054685850, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.37
       objectReference: {fileID: 0}
-    - target: {fileID: 5795001670072291329, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+    - target: {fileID: 7666182576054685850, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 99.86
+      value: 98.91
       objectReference: {fileID: 0}
-    - target: {fileID: 5795001670072291329, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+    - target: {fileID: 7666182576054685850, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
       propertyPath: m_LocalPosition.z
       value: -63.97
       objectReference: {fileID: 0}
-    - target: {fileID: 5795001670072291329, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+    - target: {fileID: 7666182576054685850, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
       propertyPath: m_LocalRotation.w
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 5795001670072291329, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+    - target: {fileID: 7666182576054685850, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
       propertyPath: m_LocalRotation.x
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 5795001670072291329, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+    - target: {fileID: 7666182576054685850, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
       propertyPath: m_LocalRotation.y
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 5795001670072291329, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+    - target: {fileID: 7666182576054685850, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
       propertyPath: m_LocalRotation.z
       value: -0
       objectReference: {fileID: 0}
-    - target: {fileID: 5795001670072291329, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+    - target: {fileID: 7666182576054685850, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5795001670072291329, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+    - target: {fileID: 7666182576054685850, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
       value: 180
       objectReference: {fileID: 0}
-    - target: {fileID: 5795001670072291329, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+    - target: {fileID: 7666182576054685850, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7765399434358310386, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6344069236270029894, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+  m_SourcePrefab: {fileID: 100100000, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
 --- !u!4 &2106137326 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: 5795001670072291329, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+  m_CorrespondingSourceObject: {fileID: 7666182576054685850, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
   m_PrefabInstance: {fileID: 2106137325}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2106137327 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 4909481998207426382, guid: 8e8257bdcb5f7574493ad2bb4151452a, type: 3}
+  m_CorrespondingSourceObject: {fileID: 886428011640355842, guid: edfb0c53c97c5fd45a79cc0b50275121, type: 3}
   m_PrefabInstance: {fileID: 2106137325}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &2126002712
@@ -13652,7 +13832,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3793553991120106843, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_Name
-      value: AI Car Envious
+      value: Vale
+      objectReference: {fileID: 0}
+    - target: {fileID: 6871440346140479180, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
       objectReference: {fileID: 0}
     - target: {fileID: 7912988311518217837, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_LocalPosition.x
@@ -13697,7 +13881,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2068339818679653643, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 3421236963982429375, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
 --- !u!4 &2136674548 stripped
 Transform:
@@ -13723,7 +13913,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 1
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!33 &1296262895722114373
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -13816,6 +14006,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &3898348668576192912
 MonoBehaviour:
@@ -13836,7 +14027,7 @@ MonoBehaviour:
   m_GenerateLinks: 0
   m_IgnoreFromBuild: 0
   m_ApplyToChildren: 1
-  m_AffectedAgents: ffffffff
+  m_AffectedAgents: ffffffffi
 --- !u!64 &3898348668576192913
 MeshCollider:
   m_ObjectHideFlags: 0
@@ -13906,6 +14097,7 @@ MeshRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
+  m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
 --- !u!4 &4812448418483226627
 Transform:

@@ -69,6 +69,27 @@ public class CarControllerAI : MonoBehaviour
 
         // get ai difficulty from the ai difficulty setter script component
         aiDifficulty = scrRacerAIDifficultySetter.GetAIDifficulty(); // Get the AI difficulty modifier from the script component
+
+        // alter car stats based on ai difficulty
+        if (aiDifficulty == "Easy")
+        {
+            maxSpeed = maxSpeed * 0.86f;
+            maxAcceleration = maxAcceleration * 0.85f;
+        }
+        else if (aiDifficulty == "Normal")
+        {
+            maxSpeed = maxSpeed * 0.92f;
+            maxAcceleration = maxAcceleration * 0.9f;
+        }
+        else if (aiDifficulty == "Hard")
+        {
+            maxSpeed = maxSpeed * 0.98f;
+            maxAcceleration = maxAcceleration * 0.95f;
+        }
+        else if (aiDifficulty == "Expert")
+        {
+            // leave as default values
+        }
     }
 
     void Update()

@@ -224,7 +224,7 @@ public class CarAISimple : MonoBehaviour
 
         if (aiDifficulty == "Easy")
         {
-            brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * 0.70f; // 70% of the original target speed
+            brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * 0.76f; // 76% of the original target speed
         }
         else if (aiDifficulty == "Normal")
         {

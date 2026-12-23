@@ -577,6 +577,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Yanni
       objectReference: {fileID: 0}
+    - target: {fileID: 6871440346140479180, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      propertyPath: aiDifficulty
+      value: Normal
+      objectReference: {fileID: 0}
     - target: {fileID: 7912988311518217837, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.0499998
@@ -795,6 +799,10 @@ PrefabInstance:
     - target: {fileID: 3793553991120106843, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_Name
       value: Hugo
+      objectReference: {fileID: 0}
+    - target: {fileID: 6871440346140479180, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
       objectReference: {fileID: 0}
     - target: {fileID: 7912988311518217837, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_LocalScale.x
@@ -2295,6 +2303,10 @@ PrefabInstance:
     - target: {fileID: 3793553991120106843, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_Name
       value: Engles
+      objectReference: {fileID: 0}
+    - target: {fileID: 6871440346140479180, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
       objectReference: {fileID: 0}
     - target: {fileID: 7912988311518217837, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_LocalScale.x
@@ -4011,6 +4023,10 @@ PrefabInstance:
     - target: {fileID: 3793553991120106843, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_Name
       value: Penny
+      objectReference: {fileID: 0}
+    - target: {fileID: 6871440346140479180, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      propertyPath: aiDifficulty
+      value: Normal
       objectReference: {fileID: 0}
     - target: {fileID: 7912988311518217837, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_LocalScale.x
@@ -6324,10 +6340,11 @@ MonoBehaviour:
   CheckpointTransforms: []
   Racers: []
   RacerCompletionOrder: []
-  numOfLaps: 2
+  numOfLaps: 1
   racerCompletionTimes: []
   timeToNextRace: 10
   timeToNextRaceCounter: 0
+  timeToNextRaceAfterFirstPlace: 100
 --- !u!4 &763878743
 Transform:
   m_ObjectHideFlags: 0
@@ -6945,6 +6962,10 @@ PrefabInstance:
     - target: {fileID: 3793553991120106843, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_Name
       value: Martin
+      objectReference: {fileID: 0}
+    - target: {fileID: 6871440346140479180, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
       objectReference: {fileID: 0}
     - target: {fileID: 7912988311518217837, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_LocalScale.x
@@ -7724,6 +7745,10 @@ PrefabInstance:
     - target: {fileID: 3793553991120106843, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_Name
       value: Nozz
+      objectReference: {fileID: 0}
+    - target: {fileID: 6871440346140479180, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      propertyPath: aiDifficulty
+      value: Hard
       objectReference: {fileID: 0}
     - target: {fileID: 7912988311518217837, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_LocalScale.x
@@ -11874,6 +11899,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Aya
       objectReference: {fileID: 0}
+    - target: {fileID: 6871440346140479180, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
+      objectReference: {fileID: 0}
     - target: {fileID: 7912988311518217837, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.0499998
@@ -14216,6 +14245,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Evan
       objectReference: {fileID: 0}
+    - target: {fileID: 6871440346140479180, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      propertyPath: aiDifficulty
+      value: Hard
+      objectReference: {fileID: 0}
     - target: {fileID: 7912988311518217837, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.0499998
@@ -14870,6 +14903,10 @@ PrefabInstance:
     - target: {fileID: 3793553991120106843, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_Name
       value: Kyo
+      objectReference: {fileID: 0}
+    - target: {fileID: 6871440346140479180, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      propertyPath: aiDifficulty
+      value: Hard
       objectReference: {fileID: 0}
     - target: {fileID: 7912988311518217837, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_LocalScale.x
@@ -16093,6 +16130,10 @@ PrefabInstance:
     - target: {fileID: 3793553991120106843, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_Name
       value: Keine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6871440346140479180, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      propertyPath: aiDifficulty
+      value: Normal
       objectReference: {fileID: 0}
     - target: {fileID: 7912988311518217837, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_LocalScale.x
@@ -17690,6 +17731,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 269778283}
     m_Modifications:
+    - target: {fileID: 515379448348204839, guid: e723cd8d05e4ad948a94fa0ec69812ab, type: 3}
+      propertyPath: aiDifficulty
+      value: Expert
+      objectReference: {fileID: 0}
     - target: {fileID: 4438095444241839509, guid: e723cd8d05e4ad948a94fa0ec69812ab, type: 3}
       propertyPath: m_LocalPosition.x
       value: -24.838379
@@ -17778,6 +17823,10 @@ PrefabInstance:
     - target: {fileID: 3793553991120106843, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_Name
       value: Lao
+      objectReference: {fileID: 0}
+    - target: {fileID: 6871440346140479180, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
+      propertyPath: aiDifficulty
+      value: Hard
       objectReference: {fileID: 0}
     - target: {fileID: 7912988311518217837, guid: 7ec0832f95a5a0f44b931571fe379bd5, type: 3}
       propertyPath: m_LocalScale.x

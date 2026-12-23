@@ -60,11 +60,11 @@ public class Scr_Car_Pathfinder : MonoBehaviour
 
         if (aiDifficulty == "Easy")
         {
-            pathFindRecalculateTimer = 14f;
+            pathFindRecalculateTimer = 20f;
         }
         else if (aiDifficulty == "Normal") 
         {
-            pathFindRecalculateTimer = 10f;
+            pathFindRecalculateTimer = 13f;
         }
         else if (aiDifficulty == "Hard")
         {
