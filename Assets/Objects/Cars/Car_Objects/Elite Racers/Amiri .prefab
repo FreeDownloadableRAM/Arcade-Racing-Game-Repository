@@ -5549,9 +5549,9 @@ MonoBehaviour:
   raySteerAroundNumberOfAngleIncrements: 24
   steeringAngleThreshold: 3.5
   obstacleVisionDistance: 1
-  obstacleBaseVisionDistance: 2.25
-  obstacleMinVisionDistance: 5.25
-  obstacleMaxVisionDistance: 7.75
+  obstacleBaseVisionDistance: 3.25
+  obstacleMinVisionDistance: 5
+  obstacleMaxVisionDistance: 8.25
   obstacleReverseVisionDistance: 0
   obstacleReverseBaseVisionDistance: 1
   obstacleReverseMinVisionDistance: 4
@@ -5570,7 +5570,7 @@ MonoBehaviour:
   rayAngleForwardFLM: -7.5
   rayAngleForwardRFM: 22.5
   rayAngleForwardLFM: -22.5
-  brakeZoneTargetSpeedModifier: 1.05
+  brakeZoneTargetSpeedModifier: 1.17
   aiDifficulty: 
 --- !u!114 &9154168128005186060
 MonoBehaviour:

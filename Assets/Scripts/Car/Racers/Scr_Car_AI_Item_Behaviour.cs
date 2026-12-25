@@ -679,6 +679,15 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
             {
                 if (Time.frameCount % 120 == 0) 
                 {
+                    // get car speed, if we are slower than 30 units per second
+                    float speed = Vector3.Magnitude(scr_CarAISimple.getCarRigidbody().linearVelocity);
+
+                    // if speed lower than 25 units per second, dont use ghosts.
+                    if (speed < 25f)
+                    {
+                        return;
+                    }
+
                     useGhostChance();
                 }
                 
