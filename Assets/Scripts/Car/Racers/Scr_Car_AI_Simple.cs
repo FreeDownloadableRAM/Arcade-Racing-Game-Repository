@@ -174,6 +174,9 @@ public class CarAISimple : MonoBehaviour
     // get ai difficulty setter script component
     private Scr_RacerAIDifficultySetter scrRacerAIDifficultySetter;
 
+    // get item handler to modify ai behavior when we have an item / are using one
+    private Scr_Item_Handler scrItemHandler; // Reference to the item handler script
+
     private void Awake()
     {
         carControllerAI = GetComponent<CarControllerAI>();
@@ -196,6 +199,9 @@ public class CarAISimple : MonoBehaviour
 
         // get racer ai difficulty setter script component
         scrRacerAIDifficultySetter = GetComponent<Scr_RacerAIDifficultySetter>(); // Get the AI difficulty setter script component
+
+        // get item handler script component
+        scrItemHandler = GetComponent<Scr_Item_Handler>(); // Get the item handler script component
 
         // straight ray is already handled with raySteerAround, so we only need to create the angled rays here
         // create rays for the right side
@@ -807,6 +813,14 @@ public class CarAISimple : MonoBehaviour
             // if the object we are trying to steer around is "AvoidMe", we steer away no matter what.
             if (hitSteerAround.collider.gameObject.layer == LayerMask.NameToLayer("AvoidMe"))
             {
+                // check if shield is active, if so, do not steer away from the object, just drive straight through it
+                if (scrItemHandler.IsShieldActive()) 
+                {
+                    // do standard steering behaviour
+                    standardSteeringBehaviour(dotProduct, distanceToEndTarget, dirToMovePosition, rotatedOffset);
+                    return; // exit the function
+
+                }
 
                 // check difficulty, if we are on Easy, we dont steer away, otherwise we try to
                 if (aiDifficulty == "Easy")

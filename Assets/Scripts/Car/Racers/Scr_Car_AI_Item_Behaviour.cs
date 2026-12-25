@@ -564,6 +564,17 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
                 scr_ItemHandler.UseItemShield();
                 return;
             }
+
+            // reverse direction to check for offensive items in front of us, such as mines
+            hit = Physics.BoxCast(origin, boxHalfExtents, -direction, out hitInfo, transform.rotation, castRange * 0.5f, ItemTargetForMask);
+
+            if (hit)
+            {
+                // There is an offensive item approaching us from behind, use shield
+                scr_ItemHandler.UseItemShield();
+                return;
+            }
+
             // we have more health that we need
             else
             {
