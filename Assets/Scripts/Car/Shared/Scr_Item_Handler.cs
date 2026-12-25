@@ -65,6 +65,9 @@ public class Scr_Item_Handler : MonoBehaviour
     // Ghost balls object reference
     [SerializeField] private GameObject ghostItemPrefab;
 
+    // Mine object reference
+    [SerializeField] private GameObject mineItemPrefab;
+
     // orbital ray object reference
     [SerializeField] private GameObject orbitalRayPrefab;
 
@@ -325,7 +328,13 @@ public class Scr_Item_Handler : MonoBehaviour
                     // generate random number from 0 to 1
                     float randomItem = Random.Range(0f, 1f);
 
-                    if (randomItem < 0.15f)
+                    if (randomItem < 0.1f)
+                    {
+                        // give item to player
+                        itemHeld = "Mine"; // mine
+
+                    }
+                    else if (randomItem < 0.15f)
                     {
                         // give item to player
                         itemHeld = "Nitro"; // nitro
@@ -772,7 +781,7 @@ public class Scr_Item_Handler : MonoBehaviour
         clearItemHeld();
     }
 
-    // Rocket use function
+    // Missile use function
     public void UseItemMissile()
     {
         // Create Missile projectile and launch it forward from the car
@@ -839,7 +848,7 @@ public class Scr_Item_Handler : MonoBehaviour
         clearItemHeld();
     }
 
-    // Rocket use function
+    // Ghost use function
     public void UseItemGhosts()
     {
         // Create Ghost projectiles and launch it forward from the car
@@ -972,6 +981,34 @@ public class Scr_Item_Handler : MonoBehaviour
         // set target height offset to target center of target
         GhostProjectileThree.GetComponentInChildren<Scr_Item_Ghost_Ball>().SetHomingTargetHeightOffset(targetCarHeightOffsetThree);
 
+
+        // clear item held
+        clearItemHeld();
+    }
+
+    // Mine use function
+    public void UseItemMine()
+    {
+        // Create object and place it behind the car
+        // get car position
+        Vector3 carPosition = transform.position;
+
+        // get car forward direction
+        Vector3 carForward = transform.forward;
+
+        // get car rotation angle
+        Quaternion carRotation = transform.rotation;
+
+        // calculate spawn position for rocket (in front of car)
+        //Vector3 spawnPosition = carPosition + (carForward * rocketSpawnOffset) + scr_CarAISimple.getCarOrigin(); // adjust offsets as needed
+
+        Vector3 spawnPosition = carPosition - (carForward * rocketSpawnOffset) + transform.up * rocketSpawnHeightOffset; // adjust offsets as needed
+
+        // set object rotation to match car rotation
+        Quaternion spawnRotation = carRotation;
+
+        // create the mine object behind the car
+        GameObject mineObject = Instantiate(mineItemPrefab, spawnPosition, spawnRotation);
 
         // clear item held
         clearItemHeld();

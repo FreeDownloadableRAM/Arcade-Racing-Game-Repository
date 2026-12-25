@@ -807,6 +807,94 @@ public class CarAISimple : MonoBehaviour
             // if the object we are trying to steer around is "AvoidMe", we steer away no matter what.
             if (hitSteerAround.collider.gameObject.layer == LayerMask.NameToLayer("AvoidMe"))
             {
+                
+                // check difficulty, if we are on Easy, we dont steer away, otherwise we try to
+                if (aiDifficulty == "Easy")
+                {
+                    // do standard steering behaviour
+                    standardSteeringBehaviour(dotProduct, distanceToEndTarget, dirToMovePosition, rotatedOffset);
+                    return; // exit the function
+                }
+                // on normal we do steer away
+
+                if (aiDifficulty == "Normal") 
+                {
+                    // steer away from obstacle
+                    // brake and steer away.
+
+                    // if we are moving at a certain speed of our max speed, we can break, if not, dont bother breaking
+                    if (speed > (carControllerAI.getMaxSpeed() * 0.35f))
+                    {
+                        brakeInput = true;
+
+                    }
+
+                    turnAmount = Mathf.Clamp((angleToSteer / 70f), -1f, 1f);
+                    return; // exit the function, no need for further checks
+
+                }
+
+                // On hard or expert, we apply normal steering once the angle between us and the thing we are avoiding is greater than 30 degrees and 20 degrees respectively
+                if (aiDifficulty == "Hard") 
+                {
+                    // check if the angle from the car forward vector and path finding target is greater than 30 degrees
+                    if (angleToTarget >= 15f) 
+                    {
+                        // do standard steering behaviour
+                        standardSteeringBehaviour(dotProduct, distanceToEndTarget, dirToMovePosition, rotatedOffset);
+
+                        // debug log 
+                        // Debug.Log(gameObject.name + " Steering away from AvoidMe object, but angle to target destination (" + (angleToTarget) + ") is too large, doing standard steering behaviour instead.");
+
+                        return; // exit the function
+                    }
+
+                    // steer away from obstacle
+                    // brake and steer away.
+
+                    // if we are moving at a certain speed of our max speed, we can break, if not, dont bother breaking
+                    if (speed > (carControllerAI.getMaxSpeed() * 0.35f))
+                    {
+                        brakeInput = true;
+
+                    }
+
+                    turnAmount = Mathf.Clamp((angleToSteer / 70f), -1f, 1f);
+
+                    // debug log 
+                    // Debug.Log(gameObject.name + " Steering away from AvoidMe object.");
+
+                    return; // exit the function, no need for further checks
+
+                }
+
+                // on expert
+                
+                // get angle to steer target
+                float angleToSteerTarget = Vector3.SignedAngle(transform.forward, dirToSteerObject, Vector3.up);
+
+                if (angleToTarget >= 12f)
+                {
+                    // debug log 
+                    // Debug.Log(gameObject.name + " Steering away from AvoidMe object, but angle to target destination (" + (angleToTarget) + ")  is too large, doing standard steering behaviour instead.");
+
+                    // do standard steering behaviour
+                    standardSteeringBehaviour(dotProduct, distanceToEndTarget, dirToMovePosition, rotatedOffset);
+                    return; // exit the function
+                }
+
+                // if the angle to steer object is greater than 30 degrees, stop steering away
+                if (angleToSteerTarget > 7.5f)
+                {
+                    // debug log 
+                    // Debug.Log(gameObject.name + " Steering away from AvoidMe object, but angle to steer away object (" + (angleToSteerTarget) + ")  is too large, doing standard steering behaviour instead.");
+
+                    // do standard steering behaviour
+                    standardSteeringBehaviour(dotProduct, distanceToEndTarget, dirToMovePosition, rotatedOffset);
+                    return; // exit the function
+                    
+                }
+
                 // steer away from obstacle
                 // brake and steer away.
 
@@ -816,8 +904,13 @@ public class CarAISimple : MonoBehaviour
                     brakeInput = true;
 
                 }
+
+                // debug log 
+                // Debug.Log(gameObject.name + " Steering away from AvoidMe object.");
+
                 turnAmount = Mathf.Clamp((angleToSteer / 70f), -1f, 1f);
                 return; // exit the function, no need for further checks
+
             }
 
             // try not to overtake on turns -------------------------
@@ -1548,4 +1641,8 @@ public class CarAISimple : MonoBehaviour
 
     }
 
+    public float getForwardAmount()
+    {
+        return forwardAmount;
+    }
 }

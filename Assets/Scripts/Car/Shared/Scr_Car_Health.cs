@@ -61,6 +61,9 @@ public class Scr_Car_Health : MonoBehaviour
     // get orbital ray script component
     private Scr_OrbitalRayFire scr_ItemOrbitalRayFire;
 
+    // get mine explosion script component
+    private Scr_Item_Mine_Explode scr_ItemMineExplosion;
+
     // get item handler script component
     private Scr_Item_Handler scr_itemHandler;
 
@@ -82,6 +85,9 @@ public class Scr_Car_Health : MonoBehaviour
 
     // Orbital Ray Damage trigger flag
     private bool inOrbitalRay = false;
+
+    // in mine damage trigger flag
+    private bool inMineExplosion = false;
 
     // get nav mesh agent component reference
     private UnityEngine.AI.NavMeshAgent navMeshAgent;
@@ -449,8 +455,94 @@ public class Scr_Car_Health : MonoBehaviour
             }
 
         }
-    
-        
+
+        // If Mine Explosion damage toggle is true, apply damage over time
+        // if Orbital Ray damage toggle is true, apply damage over time
+        if (inMineExplosion)
+        {
+            // check if Ion Beam script is assigned
+            if (scr_ItemMineExplosion == null)
+            {
+                //Debug.Log("Orbital Ray Fire script is null on " + gameObject.name);
+                return;
+            }
+
+            // check if shield is active on car
+            // reference it from item handler script
+            if (scr_itemHandler != null)
+            {
+                if (scr_itemHandler.IsShieldActive())
+                {
+                    //Debug.Log("Shield is active on " + gameObject.name);
+                    // if shield is active, do not apply collision damage
+                    return;
+                }
+            }
+            /*
+            Vector3 carPosition = new Vector3(0f, 0f, 0f);
+
+            // draw a ray cast from the car origin to the ion beam origin to check line of sight
+            // if this object is a player use car controller to get car origin
+            if (gameObject.CompareTag("Player"))
+            {
+                carPosition = scr_CarController.getCarOrigin();
+            }
+            else
+            {
+                carPosition = scr_CarAISimple.getCarOrigin();
+            }
+
+            Vector3 directionToMineOrigin = scr_ItemMineExplosion.transform.position - carPosition;
+
+            // get distance to car
+            float distanceToCar = directionToMineOrigin.magnitude;
+
+            Ray rayFromCar = new Ray(scr_ItemMineExplosion.transform.position, directionToMineOrigin.normalized);
+
+            if (Physics.Raycast(rayFromCar, out RaycastHit hitInfo, directionToMineOrigin.magnitude))
+            {
+                // if we hit terrain obstacles or outofbounds, return
+                if (hitInfo.collider.gameObject.CompareTag("Obstacle") || hitInfo.collider.gameObject.CompareTag("Terrain")
+                    || hitInfo.collider.gameObject.CompareTag("OutOfBounds") || hitInfo.collider.gameObject.CompareTag("Road"))
+                {
+                    // draw red debug ray
+                    Debug.DrawRay(rayFromCar.origin, rayFromCar.direction * hitInfo.distance, Color.red, 0.2f);
+
+                    //Debug.Log("Orbital Ray line of sight blocked on " + gameObject.name + " by " + hitInfo.collider.gameObject.name);
+
+                    return;
+                }
+
+            }
+
+            Debug.DrawRay(rayFromCar.origin, rayFromCar.direction * hitInfo.distance, Color.green, 0.2f);
+            */
+
+            // debug log flamethrower hit
+            // Debug.Log("Laser hit detected on " + gameObject.name);
+
+            // get damage amount from Orbital Ray script
+            int mineExplosionDamage = scr_ItemMineExplosion.GetMineDPS();
+
+            // calculate damage per fixed update frame
+            mineExplosionDamage = Mathf.RoundToInt(mineExplosionDamage * Time.fixedDeltaTime);
+
+            // subtract rocket damage from car health
+            internalCarHealth -= Mathf.RoundToInt(mineExplosionDamage);
+
+            // show us how much damage we are taking from Orbital Ray
+            //Debug.Log("Car " + gameObject.name + " taking " + orbitalRayDamage + " damage from Orbital Ray.");
+
+            // calculateCollisionDamage = false;
+
+            // if health is below 1, play car destruction particles
+            if (internalCarHealth < 1)
+            {
+                Scr_ParticleHandler.PlayCarDestructionParticles();
+            }
+
+        }
+
     }
 
     // get current health
@@ -486,6 +578,12 @@ public class Scr_Car_Health : MonoBehaviour
     public bool IsInOrbitalRay()
     {
         return inOrbitalRay;
+    }
+
+    // return if we are in mine Explosion
+    public bool IsInMineExplosion()
+    {
+        return inMineExplosion;
     }
 
     // check if we collided with other object
@@ -735,6 +833,20 @@ public class Scr_Car_Health : MonoBehaviour
             inOrbitalRay = true;
         }
 
+        if (collision.gameObject.CompareTag("Mines"))
+        {
+            // get flamethrower script component from 
+            if (collision.gameObject.TryGetComponent<Scr_Item_Mine_Explode>(out scr_ItemMineExplosion))
+            {
+                // get componenet
+                scr_ItemMineExplosion = collision.gameObject.GetComponent<Scr_Item_Mine_Explode>();
+
+            }
+
+            // toggle flag that we are in flame area
+            inMineExplosion = true;
+        }
+
     }
 
     private void OnTriggerExit(Collider collision)
@@ -752,6 +864,10 @@ public class Scr_Car_Health : MonoBehaviour
         {
             inOrbitalRay = false;
         }
+        if (collision.gameObject.CompareTag("Mines"))
+        {
+            inMineExplosion = false;
+        }
     }
 
     // while we are in trigger volume
@@ -768,6 +884,7 @@ public class Scr_Car_Health : MonoBehaviour
             // toggle flag that we are in flame area
             inFlameArea = true;
         }
+
         if (collision.gameObject.CompareTag("Ion Beam"))
         {
             // get flamethrower script component from 
@@ -781,6 +898,7 @@ public class Scr_Car_Health : MonoBehaviour
             // toggle flag that we are in flame area
             inIonBeam = true;
         }
+
         if (collision.gameObject.CompareTag("Orbital Ray"))
         {
             // get flamethrower script component from 
@@ -795,6 +913,19 @@ public class Scr_Car_Health : MonoBehaviour
             inOrbitalRay = true;
         }
 
+        if (collision.gameObject.CompareTag("Mines"))
+        {
+            // get flamethrower script component from 
+            if (collision.gameObject.TryGetComponent<Scr_Item_Mine_Explode>(out scr_ItemMineExplosion))
+            {
+                // get componenet
+                scr_ItemMineExplosion = collision.gameObject.GetComponent<Scr_Item_Mine_Explode>();
+
+            }
+
+            // toggle flag that we are in flame area
+            inMineExplosion = true;
+        }
     }
 
     // when we exit collision, re-enable collision damage calculation

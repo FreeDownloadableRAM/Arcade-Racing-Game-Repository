@@ -49,6 +49,11 @@ public class Scr_Player_Item_Behaviour : MonoBehaviour
                 scr_ItemHandler.UseItemNitro();
             }
 
+            if (itemHeld == "Mine")
+            {
+                scr_ItemHandler.UseItemMine();
+            }
+
             if (itemHeld == "Health Pack") 
             {
                 scr_ItemHandler.UseItemHealthPack();

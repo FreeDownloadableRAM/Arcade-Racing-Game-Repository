@@ -30,6 +30,7 @@ TagManager:
   - Road
   - Water
   - Orbital Ray
+  - Mines
   layers:
   - Default
   - TransparentFX

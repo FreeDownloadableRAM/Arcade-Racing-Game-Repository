@@ -68,6 +68,8 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
 
     int orbitalRayFireAttempts = 0;
 
+    int mineUseChanceIncrementer = 0;
+
     // get ai difficulty setter script component
     private Scr_RacerAIDifficultySetter scrRacerAIDifficultySetter;
 
@@ -576,6 +578,58 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
             }
 
         }
+
+        // mine use case
+        // check if there is a racer behind use that is within a certain range, and if so, use mine
+        if (itemHeld == "Mine")
+        {
+            // check if we are reversing
+            if (scr_CarAISimple.getForwardAmount() < 0) 
+            {
+                // return and do not use mine
+                return;
+            }
+
+            // if we arent in neither of those states, check behind us for offensive items
+            // if there is an offensive item approaching us from behind, use shield
+            RaycastHit hitInfo;
+            float castRange = 7.5f;   // distance backwards
+            Vector3 boxHalfExtents = new Vector3(2.5f, 5f, 2.5f); // adjust box size as needed
+
+            // Origin of cast
+            Vector3 origin = scr_CarAISimple.getCarOrigin();
+
+            LayerMask ItemTargetForMask = LayerMask.GetMask("Cars", "PlayerCars", "Cops"); // Layer mask to filter for only Items
+
+            // backward direction
+            Vector3 direction = -transform.forward;
+
+            // Perform BoxCast 
+            // orientation of the box aligns with the car's rotation 
+            bool hit = Physics.BoxCast(origin, boxHalfExtents, direction, out hitInfo, transform.rotation, castRange, ItemTargetForMask);
+
+            if (hit)
+            {
+                // There is an car approaching us from behind, use Mine
+                scr_ItemHandler.UseItemMine();
+                return;
+            }
+            // no collision, but we can use a random chance to use mine when no one is behind us
+            else
+            {
+                // use randomized health pack function
+                // so we use the item randomly based on our current health
+                // try this function only 1 time every 5 seconds
+                if (Time.frameCount % 300 == 0)
+                {
+                    useMineChance();
+                }
+
+            }
+
+        }
+
+
 
         // Ghost ball use case
         if (itemHeld == "Ghosts") 
@@ -1403,10 +1457,18 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
 
             // if the randomly generated number is higher than our current health, heal
             // the odds to heal are higher the lower our current health
-            if (randomShieldRoll <= position)
+            if (randomShieldRoll <= (position + mineUseChanceIncrementer))
             {
                 // use health pack
                 scr_ItemHandler.UseItemShield();
+
+                // reset incrementer on successful use
+                mineUseChanceIncrementer = 0;
+            }
+            else 
+            { 
+                // on fail increment mine use chance, so the next attempt is more likely to pass
+                mineUseChanceIncrementer++;
 
             }
 
@@ -1414,7 +1476,30 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
 
     }
 
-    // Use ghost case
+    // Mine use case
+    private void useMineChance()
+    {
+        if ((position + 1) == scr_raceCheckpointsScript.Racers.Count)
+        {
+            // use Mine
+            scr_ItemHandler.UseItemMine();
+        }
+        else
+        {
+            // If there isnt anyone behind us, roll random Mine chance
+            int randomMineRoll = Random.Range(0, scr_raceCheckpointsScript.Racers.Count);
+
+            // the closer we are to last place, the more likely we are to use Mine when no one is nearby
+            if (randomMineRoll <= position + 1)
+            {
+                // use Mine
+                scr_ItemHandler.UseItemMine();
+            }
+
+        }
+
+    }
+    // Use ghost case 
     private void useGhostChance()
     {
         // increase odds of using ghost the further back we are
