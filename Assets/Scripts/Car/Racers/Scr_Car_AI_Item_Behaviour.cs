@@ -593,7 +593,7 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
             // if we arent in neither of those states, check behind us for offensive items
             // if there is an offensive item approaching us from behind, use shield
             RaycastHit hitInfo;
-            float castRange = 7.5f;   // distance backwards
+            float castRange = 12.5f;   // distance backwards
             Vector3 boxHalfExtents = new Vector3(2.5f, 5f, 2.5f); // adjust box size as needed
 
             // Origin of cast
@@ -634,6 +634,7 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
         // Ghost ball use case
         if (itemHeld == "Ghosts") 
         {
+            
 
             // target zone in front of us
             // if targets are inside this zone, use Ghosts
@@ -657,6 +658,16 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
             {
                 if (hitInfo.collider.CompareTag("Player") || hitInfo.collider.CompareTag("Cars"))
                 {
+                    
+                    // get car speed, if we are slower than 30 units per second
+                    float speed = Vector3.Magnitude(scr_CarAISimple.getCarRigidbody().linearVelocity);
+
+                    // if speed lower than 30 units per second, dont use ghosts.
+                    if (speed < 30f)
+                    {
+                        return;
+                    }
+
                     // DrawBoxCast(origin, boxHalfExtents, transform.rotation, transform.forward, castRange, Color.green);
                     // use Ghosts
                     scr_ItemHandler.UseItemGhosts();

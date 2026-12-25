@@ -53,18 +53,18 @@ public class CarAISimple : MonoBehaviour
     Ray rayBackward_r;
     Ray rayBackward_l;
 
-    
+
     Ray raySteerAround; // Ray for steering around other Objects
     Ray raySteerAround_r; // right ray
     Ray raySteerAround_l; // left ray
-    
+
 
     // Ray Steer Around angle increments
 
     [SerializeField] private float raySteerAroundAngleIncrement = 2.5f; // Angle increment for the steer around rays, to check multiple angles for better obstacle avoidance when steering around objects
 
     // number of angled steering rays on each side, for better obstacle avoidance when steering around objects. Total rays will be this number times 2 (for left and right) plus the straight ray.
-    
+
     [SerializeField] private int raySteerAroundNumberOfAngleIncrements = 24; // Number of angled rays on each side for steering around objects
 
     // create an array of angled steering rays        
@@ -76,7 +76,7 @@ public class CarAISimple : MonoBehaviour
     // we will have rays at -30, -20, -10, 0, 10, 20, and 30 degrees for steering around obstacles.
 
     private List<Ray> steerAroundRays = new List<Ray>(); // Create an ArrayList to hold the rays, since we don't know the exact number of rays yet
-    
+
     private float currentAvoidanceSteer = 0f;
 
     // ray cast pointing towards the ground
@@ -139,7 +139,7 @@ public class CarAISimple : MonoBehaviour
     [SerializeField] private float rayAngleForwardRFM; // Angle for forward right angled ray (22.5 degrees)
     [SerializeField] private float rayAngleForwardLFM; // Angle for forward left angled ray (-22.5 degrees)
 
-    
+
     //[SerializeField] private float rayAngleBackward; // Angle for backward 
     //[SerializeField] private float rayAngleBackwardR; // Angle for backward right angled ray
     //[SerializeField] private float rayAngleBackwardL; // Angle for backward left angled ray
@@ -330,7 +330,7 @@ public class CarAISimple : MonoBehaviour
 
         Vector3 rotatedOffset = transform.rotation * raycastCarWidth; // Rotate the raycast offset to match the car's rotation
 
-        
+
         // obstacle avoidance raycast
         rayForward = new Ray(carOrigin, transform.forward);
         rayForward_r = new Ray(carOrigin + raycastCarWidth, transform.forward);
@@ -358,9 +358,9 @@ public class CarAISimple : MonoBehaviour
         // update the steer around rays in the arraylist based on the current car origin and rotation,
         // since these rays are created in the awake function and need to be updated each frame to match
         // the car's current position and rotation for accurate obstacle detection when steering around objects.
-        
 
-        
+
+
 
         for (int i = 0; i < steerAroundRays.Count; i++)
         {
@@ -410,13 +410,13 @@ public class CarAISimple : MonoBehaviour
             //targetPosition = scrCarPathfinder.endtarget.position; // Swap to the end target
 
         }
-        
+
 
         // if target is too far, go to it
         if (distanceToEndTarget > reachedTargetDistance)
         {
 
-            
+
 
             // just release by default
             brakeInput = false; // release brake
@@ -487,7 +487,7 @@ public class CarAISimple : MonoBehaviour
                 }
             }
 
-            
+
             /*
             
             if (Physics.Raycast(raySteerAround_r, out RaycastHit hitSteerAround_r, steerVisionDistance * sideSteerRayMultiplier, steerAroundLayerMask))
@@ -561,7 +561,7 @@ public class CarAISimple : MonoBehaviour
             else if (foundObstacle)
             {
 
-                
+
                 steerAroundObject(
                     speed,
                     bestHit,
@@ -571,8 +571,8 @@ public class CarAISimple : MonoBehaviour
                     rotatedOffset,
                     steerVisionDistance
                 );
-                
-                    
+
+
 
                 // Draw selected steering ray
                 Debug.DrawRay(
@@ -692,7 +692,7 @@ public class CarAISimple : MonoBehaviour
             {
                 // ray down is colliding with something, do not override. this means we are on the road or another surface that is not offroad.
             }
-            else 
+            else
             {
                 // no collision has been returned. Dont drive forward or reverse.
                 brakeInput = true; // brake
@@ -700,12 +700,12 @@ public class CarAISimple : MonoBehaviour
                 forwardAmount = 0f;
             }
         }
-            // debug log, show forward amount, turn amount, and brake input for tuning purposes
+        // debug log, show forward amount, turn amount, and brake input for tuning purposes
 
-            // Debug.Log(transform.name + " FINAL Forward Amount: " + forwardAmount + ", Turn Amount: " + turnAmount + ", Brake Input: " + brakeInput);
+        // Debug.Log(transform.name + " FINAL Forward Amount: " + forwardAmount + ", Turn Amount: " + turnAmount + ", Brake Input: " + brakeInput);
 
-            // Send this movement information to the car controller AI
-            carControllerAI.SetInputs(forwardAmount, turnAmount, brakeInput);
+        // Send this movement information to the car controller AI
+        carControllerAI.SetInputs(forwardAmount, turnAmount, brakeInput);
     }
 
     public void SetTargetPosition(Vector3 targetPosition)
@@ -749,9 +749,9 @@ public class CarAISimple : MonoBehaviour
     }
 
     // OLD STEER AROUND BEHAVIOUR
-    
+
     // steer around behaviour function
-    private void steerAroundObject(float speed, RaycastHit hitSteerAround, float distanceToEndTarget, Vector3 dirToMovePosition, float dotProduct, Vector3 rotatedOffset, float steerVisionDistance) 
+    private void steerAroundObject(float speed, RaycastHit hitSteerAround, float distanceToEndTarget, Vector3 dirToMovePosition, float dotProduct, Vector3 rotatedOffset, float steerVisionDistance)
     {
         // avoid only these layers
         LayerMask steerAroundLayerMask = LayerMask.GetMask("Cars", "AvoidMe"); // Layer mask to filter steering around objects
@@ -764,7 +764,7 @@ public class CarAISimple : MonoBehaviour
         bool doWeSteerAround = false; // default to false
 
         // make sure we have a valid transform
-        if (steerObstacleTransform != null) 
+        if (steerObstacleTransform != null)
         {
             // create a direction to the obstacle
             Vector3 dirToSteerObject = (hitSteerAround.point - carOrigin).normalized;
@@ -774,7 +774,7 @@ public class CarAISimple : MonoBehaviour
 
             // get the direction of the movement target
             // Vector3 dirToMovementTarget = (targetPosition - carOrigin).normalized;
-            Vector3 dirToMovementTarget = (new Vector3 (targetPosition.x, carOrigin.y, targetPosition.z) - carOrigin).normalized;
+            Vector3 dirToMovementTarget = (new Vector3(targetPosition.x, carOrigin.y, targetPosition.z) - carOrigin).normalized;
 
 
             // debug, show the direction to the target position
@@ -800,14 +800,14 @@ public class CarAISimple : MonoBehaviour
             // set the steering target position that we are going to steer towards
             Vector3 steerTargetPosition = transform.TransformDirection(localDirToObstacle).normalized;
 
-            
+
             // Determine steering direction
             float angleToSteer = Vector3.SignedAngle(transform.forward, steerTargetPosition, Vector3.up);
 
             // if the object we are trying to steer around is "AvoidMe", we steer away no matter what.
             if (hitSteerAround.collider.gameObject.layer == LayerMask.NameToLayer("AvoidMe"))
             {
-                
+
                 // check difficulty, if we are on Easy, we dont steer away, otherwise we try to
                 if (aiDifficulty == "Easy")
                 {
@@ -817,7 +817,7 @@ public class CarAISimple : MonoBehaviour
                 }
                 // on normal we do steer away
 
-                if (aiDifficulty == "Normal") 
+                if (aiDifficulty == "Normal")
                 {
                     // steer away from obstacle
                     // brake and steer away.
@@ -835,10 +835,10 @@ public class CarAISimple : MonoBehaviour
                 }
 
                 // On hard or expert, we apply normal steering once the angle between us and the thing we are avoiding is greater than 30 degrees and 20 degrees respectively
-                if (aiDifficulty == "Hard") 
+                if (aiDifficulty == "Hard")
                 {
                     // check if the angle from the car forward vector and path finding target is greater than 30 degrees
-                    if (angleToTarget >= 15f) 
+                    if (angleToTarget >= 15f)
                     {
                         // do standard steering behaviour
                         standardSteeringBehaviour(dotProduct, distanceToEndTarget, dirToMovePosition, rotatedOffset);
@@ -869,7 +869,7 @@ public class CarAISimple : MonoBehaviour
                 }
 
                 // on expert
-                
+
                 // get angle to steer target
                 float angleToSteerTarget = Vector3.SignedAngle(transform.forward, dirToSteerObject, Vector3.up);
 
@@ -892,7 +892,7 @@ public class CarAISimple : MonoBehaviour
                     // do standard steering behaviour
                     standardSteeringBehaviour(dotProduct, distanceToEndTarget, dirToMovePosition, rotatedOffset);
                     return; // exit the function
-                    
+
                 }
 
                 // steer away from obstacle
@@ -940,7 +940,7 @@ public class CarAISimple : MonoBehaviour
                 doWeSteerAround = true;
                 Debug.DrawRay(carOrigin, raySteerAround.direction * hitSteerAround.distance, Color.red); // Debug draw the ray in red
             }
-            else 
+            else
             {
                 doWeSteerAround = false;
 
@@ -987,15 +987,15 @@ public class CarAISimple : MonoBehaviour
                             turnAmount = Mathf.Clamp((angleToSteer / 70f), -1f, 1f);
 
                         }
-                        else 
+                        else
                         {
                             // do standard steering behaviour
                             standardSteeringBehaviour(dotProduct, distanceToEndTarget, dirToMovePosition, rotatedOffset);
                             return; // exit the function
                         }
-                       
+
                     }
-                    else 
+                    else
                     {
                         // we are on a left turn or are going to have to make one, only overtake if we are turning towards the right, the outside of the turn
                         if (angleToSteer > 0)
@@ -1073,12 +1073,12 @@ public class CarAISimple : MonoBehaviour
 
                 }
             }
-            else 
+            else
             {
                 standardSteeringBehaviour(dotProduct, distanceToEndTarget, dirToMovePosition, rotatedOffset);
 
             }
-            
+
 
             // steer towards the target
             // turnAmount = Mathf.Clamp((angleToSteer / 70f), -1f, 1f);
@@ -1086,10 +1086,10 @@ public class CarAISimple : MonoBehaviour
         }
 
     }
-  
+
 
     // standard steering behaviour function
-    private void standardSteeringBehaviour(float dotProduct, float distanceToTarget, Vector3 dirToMovePosition, Vector3 rotatedOffset) 
+    private void standardSteeringBehaviour(float dotProduct, float distanceToTarget, Vector3 dirToMovePosition, Vector3 rotatedOffset)
     {
         // obstacle is further than the target, no need to avoid
         // determine forward and backwards movement
@@ -1175,7 +1175,7 @@ public class CarAISimple : MonoBehaviour
         // Debug.DrawRay(carOrigin - rotatedOffset, -transform.forward * obstacleReverseVisionDistance, Color.purple);
 
     }
-    
+
     /*
     // ======================================================
     // IMPROVED STEER AROUND BEHAVIOUR
@@ -1418,11 +1418,11 @@ public class CarAISimple : MonoBehaviour
     */
 
 
-    
+
     // ======================================================
     // IMPROVED STANDARD STEERING
     // ======================================================
-    
+
     /*
     private void standardSteeringBehaviour(float dotProduct, float distanceToTarget, Vector3 dirToMovePosition, Vector3 rotatedOffset)
     {
@@ -1528,7 +1528,7 @@ public class CarAISimple : MonoBehaviour
     
     */
     // forward obstacle avoidance behaviour function
-    private void forwardObstacleAvoidance(float speed, RaycastHit hitObstacleAvoid) 
+    private void forwardObstacleAvoidance(float speed, RaycastHit hitObstacleAvoid)
     {
         // get angle between car and obstacle
         // get direction
@@ -1558,7 +1558,7 @@ public class CarAISimple : MonoBehaviour
     }
 
     // backward obstacle avoidance behaviour function
-    private void backwardObstacleAvoidance(float speed, RaycastHit hitObstacleAvoid, Vector3 dirToMovePosition) 
+    private void backwardObstacleAvoidance(float speed, RaycastHit hitObstacleAvoid, Vector3 dirToMovePosition)
     {
         // get angle between car and obstacle
         // get direction
@@ -1618,25 +1618,25 @@ public class CarAISimple : MonoBehaviour
         // DRAW GIZMO SPHERE on the car target position
         //Gizmos.DrawSphere(targetPosition, 0.5f);
 
-        
+
     }
 
     // get car origin for item handler script and item behaviour scripts
-    public Vector3 getCarOrigin() 
+    public Vector3 getCarOrigin()
     {
         return carOrigin;
     }
 
     // return car height off ground offset
-    public Vector3 getCarHeightOffGroundRaycastOffset() 
+    public Vector3 getCarHeightOffGroundRaycastOffset()
     {
 
         return raycastOffsetFromGround;
     }
 
     // return if we are offroad
-    public bool isCarOffroad() 
-    { 
+    public bool isCarOffroad()
+    {
         return isOffroad;
 
     }
@@ -1644,5 +1644,10 @@ public class CarAISimple : MonoBehaviour
     public float getForwardAmount()
     {
         return forwardAmount;
+    }
+
+    public Rigidbody getCarRigidbody()
+    {
+        return rigidBody;
     }
 }
