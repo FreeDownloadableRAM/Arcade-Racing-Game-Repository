@@ -20541,7 +20541,7 @@ MonoBehaviour:
   rayAngleForwardFLM: -7.5
   rayAngleForwardRFM: 22.5
   rayAngleForwardLFM: -22.5
-  brakeZoneTargetSpeedModifier: 1.12
+  brakeZoneTargetSpeedModifier: 1.13
   aiDifficulty: 
 --- !u!114 &590075458015023729
 MonoBehaviour:

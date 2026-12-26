@@ -27913,7 +27913,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ab1043d9b53d9244fa066765fe0fc282, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Scr_RacerAIDifficultySetter
-  aiDifficulty: Expert
+  aiDifficulty: Hard
 --- !u!1 &8340079888841304513
 GameObject:
   m_ObjectHideFlags: 0

@@ -566,7 +566,7 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
             }
 
             // reverse direction to check for offensive items in front of us, such as mines
-            hit = Physics.BoxCast(origin, boxHalfExtents, -direction, out hitInfo, transform.rotation, castRange * 0.5f, ItemTargetForMask);
+            hit = Physics.BoxCast(origin, boxHalfExtents, -direction, out hitInfo, transform.rotation, castRange * 0.75f, ItemTargetForMask);
 
             if (hit)
             {
