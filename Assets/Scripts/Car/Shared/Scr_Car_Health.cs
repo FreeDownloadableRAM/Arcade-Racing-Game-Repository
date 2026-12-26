@@ -816,7 +816,7 @@ public class Scr_Car_Health : MonoBehaviour
         }
         if (collision.gameObject.CompareTag("Orbital Ray"))
         {
-            // get flamethrower script component from 
+            // get Orbital Ray script component from 
             if (collision.gameObject.TryGetComponent<Scr_OrbitalRayFire>(out scr_ItemOrbitalRayFire))
             {
                 // get componenet
@@ -830,16 +830,22 @@ public class Scr_Car_Health : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Mines"))
         {
-            // get flamethrower script component from 
+            // get Mine script component from 
             if (collision.gameObject.TryGetComponent<Scr_Item_Mine_Explode>(out scr_ItemMineExplosion))
             {
                 // get componenet
                 scr_ItemMineExplosion = collision.gameObject.GetComponent<Scr_Item_Mine_Explode>();
 
+                // add force to the car rigidbody to simulate explosion force, into the sky (using the vector.up)
+                // add upward force to the car
+                ForceMode forceMode = ForceMode.Impulse;
+                carRigidbody.AddForce(Vector3.up * scr_ItemMineExplosion.GetMineExplosionForce(), forceMode);
+
             }
 
             // toggle flag that we are in flame area
             inMineExplosion = true;
+
         }
 
     }

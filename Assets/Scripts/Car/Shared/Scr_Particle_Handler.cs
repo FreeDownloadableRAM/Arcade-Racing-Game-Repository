@@ -23,6 +23,11 @@ public class Scr_Particle_Handler : MonoBehaviour
     [SerializeField] private ParticleSystem carDestructionParticlesFlare;
     [SerializeField] private ParticleSystem carDestructionParticlesDebris;
 
+    // reference car EMP particle Effects
+    [SerializeField] private ParticleSystem carEMPParticlesConfetti;
+    [SerializeField] private ParticleSystem carEMPParticlesTrails;
+    [SerializeField] private ParticleSystem carEMPParticlesZaps;
+
     // reference rigidbody to determine our speed
     private Rigidbody carRigidbody;
 
@@ -62,6 +67,11 @@ public class Scr_Particle_Handler : MonoBehaviour
         // stop destruction particles
         carDestructionParticlesFlare.Stop();
         carDestructionParticlesDebris.Stop();
+
+        // stop EMP particles
+        carEMPParticlesConfetti.Stop();
+        carEMPParticlesTrails.Stop();
+        carEMPParticlesZaps.Stop();
     }
 
     // Update is called once per frame
@@ -214,6 +224,33 @@ public class Scr_Particle_Handler : MonoBehaviour
             }
 
         }
+
+        // play emp effects if car is emp'd
+        if (scr_CarHealth.IsUnderEMPEffect())
+        {
+            // play emp effects if not already playing
+            if (!carEMPParticlesConfetti.isPlaying)
+            {
+                carEMPParticlesConfetti.Play();
+            }
+            if (!carEMPParticlesTrails.isPlaying)
+            {
+                carEMPParticlesTrails.Play();
+            }
+            if (!carEMPParticlesZaps.isPlaying)
+            {
+                carEMPParticlesZaps.Play();
+            }
+
+        }
+        else 
+        {
+            // stop playing emp effects if not emp'd
+            carEMPParticlesConfetti.Stop();
+            carEMPParticlesTrails.Stop();
+            carEMPParticlesZaps.Stop();
+        }
+
 
         // debug health percentage
         // Debug.Log(gameObject.name + "'s Health Percentage: " + ((float)scr_CarHealth.GetCurrentHealth() / (float)scr_CarHealth.GetMaxHealth()) * 100f + "%");

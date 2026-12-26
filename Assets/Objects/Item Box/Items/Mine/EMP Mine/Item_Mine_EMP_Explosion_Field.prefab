@@ -80,3 +80,4 @@ MonoBehaviour:
   mineDPS: 80
   isEMPMine: 1
   empDuration: 5
+  mineExplosionForce: 0

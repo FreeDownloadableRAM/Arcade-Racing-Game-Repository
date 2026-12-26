@@ -20,6 +20,9 @@ public class Scr_Item_Mine_Explode : MonoBehaviour
     // What is the emp duration
     [SerializeField] private float empDuration = 5f; // in seconds
 
+    // mine explosion force
+    [SerializeField] private float mineExplosionForce = 1000f;
+
     // Update is called once per frame
     void Update()
     {
@@ -65,5 +68,11 @@ public class Scr_Item_Mine_Explode : MonoBehaviour
     public float GetEMPMineDuration()
     {
         return empDuration;
+    }
+
+    // return the mine explosion force
+    public float GetMineExplosionForce()
+    {
+        return mineExplosionForce;
     }
 }
