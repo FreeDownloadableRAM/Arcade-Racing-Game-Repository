@@ -592,7 +592,7 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
 
         // mine use case
         // check if there is a racer behind use that is within a certain range, and if so, use mine
-        if (itemHeld == "Mine")
+        if (itemHeld == "Mine" || itemHeld == "EMP Mine")
         {
             // check if we are reversing
             if (scr_CarAISimple.getForwardAmount() < 0) 
@@ -622,7 +622,14 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
             if (hit)
             {
                 // There is an car approaching us from behind, use Mine
-                scr_ItemHandler.UseItemMine();
+                if (itemHeld == "EMP Mine") 
+                {
+                    scr_ItemHandler.UseItemMineEMP();
+                }
+                else 
+                {
+                    scr_ItemHandler.UseItemMine();
+                }
                 return;
             }
             // no collision, but we can use a random chance to use mine when no one is behind us
@@ -1513,7 +1520,14 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
         if ((position + 1) == scr_raceCheckpointsScript.Racers.Count)
         {
             // use Mine
-            scr_ItemHandler.UseItemMine();
+            if (itemHeld == "EMP Mine")
+            {
+                scr_ItemHandler.UseItemMineEMP();
+            }
+            else
+            {
+                scr_ItemHandler.UseItemMine();
+            }
         }
         else
         {
@@ -1524,7 +1538,14 @@ public class Scr_Car_AI_Item_Behaviour : MonoBehaviour
             if (randomMineRoll <= position + 1)
             {
                 // use Mine
-                scr_ItemHandler.UseItemMine();
+                if (itemHeld == "EMP Mine")
+                {
+                    scr_ItemHandler.UseItemMineEMP();
+                }
+                else
+                {
+                    scr_ItemHandler.UseItemMine();
+                }
             }
 
         }

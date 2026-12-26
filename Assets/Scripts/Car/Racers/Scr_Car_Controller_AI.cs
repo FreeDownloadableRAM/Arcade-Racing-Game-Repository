@@ -52,6 +52,8 @@ public class CarControllerAI : MonoBehaviour
 
     private string aiDifficulty; // AI difficulty modifier, can be set externally
 
+    private Scr_Car_Health scr_car_health;
+
     void Start()
     {
         carRb = GetComponent<Rigidbody>();
@@ -69,6 +71,9 @@ public class CarControllerAI : MonoBehaviour
 
         // get ai difficulty from the ai difficulty setter script component
         aiDifficulty = scrRacerAIDifficultySetter.GetAIDifficulty(); // Get the AI difficulty modifier from the script component
+
+        // get car health script component
+        scr_car_health = GetComponent<Scr_Car_Health>();
 
         // alter car stats based on ai difficulty
         if (aiDifficulty == "Easy")
@@ -106,6 +111,7 @@ public class CarControllerAI : MonoBehaviour
         Steer();
         Brake();
 
+
         // Limit the speed of the car
         if (carRb.linearVelocity.magnitude > maxSpeed)
         {
@@ -122,6 +128,7 @@ public class CarControllerAI : MonoBehaviour
         moveInput = forwardAmount;
         steerInput = turnAmount;
         brakeInput = brake;
+
     }
 
 
@@ -134,6 +141,15 @@ public class CarControllerAI : MonoBehaviour
 
     void Move()
     {
+        // if we are under emp effect, flip forward and turn inputs to make the car uncontrollable
+        // check if we are under EMP effect
+        if (scr_car_health.IsUnderEMPEffect() == true)
+        {
+            // flip move input and steer input
+            moveInput = -moveInput;
+            
+        }
+
         // if we are on offroad terrain, cut acceleration in half
         if (carAiScript.isCarOffroad())
         {
@@ -157,6 +173,13 @@ public class CarControllerAI : MonoBehaviour
     void Steer()
     {
 
+        // if we are under emp effect, flip forward and turn inputs to make the car uncontrollable
+        // check if we are under EMP effect
+        if (scr_car_health.IsUnderEMPEffect() == true)
+        {
+            steerInput = -steerInput;
+        }
+
         foreach (var wheel in wheels)
         {
             if (wheel.axel == Axel.Front)
@@ -177,6 +200,7 @@ public class CarControllerAI : MonoBehaviour
 
     void Brake()
     {
+        
         if (brakeInput == true)
         {
             foreach (var wheel in wheels)

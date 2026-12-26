@@ -11,8 +11,14 @@ public class Scr_Item_Mine_Explode : MonoBehaviour
     // orbital ray damage per second
     [SerializeField] private int mineDPS = 800;
 
-    // track if we spawned an orbital ray Impact object yet
+    // track if we spawned a mine explosion particle object yet
     private bool hasSpawnedMineExplosionParticleObject = false;
+
+    // is this an EMP mine?
+    [SerializeField] private bool isEMPMine = false;
+
+    // What is the emp duration
+    [SerializeField] private float empDuration = 5f; // in seconds
 
     // Update is called once per frame
     void Update()
@@ -47,5 +53,17 @@ public class Scr_Item_Mine_Explode : MonoBehaviour
     public int GetMineDPS()
     {
         return mineDPS;
+    }
+
+    // return if this is an EMP mine or not
+    public bool GetIsEMPMine()
+    {
+        return isEMPMine;
+    }
+
+    // return emp duration in seconds
+    public float GetEMPMineDuration()
+    {
+        return empDuration;
     }
 }

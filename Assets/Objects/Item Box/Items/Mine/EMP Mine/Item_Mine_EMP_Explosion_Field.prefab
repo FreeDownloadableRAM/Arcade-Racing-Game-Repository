@@ -78,3 +78,5 @@ MonoBehaviour:
   selfDestructTimer: 0.25
   MineExplosionEffectObject: {fileID: 7658243164548410609, guid: 547558a5b3cf9ac488ed26791b5caacf, type: 3}
   mineDPS: 80
+  isEMPMine: 1
+  empDuration: 5

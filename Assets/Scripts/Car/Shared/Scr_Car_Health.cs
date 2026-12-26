@@ -102,8 +102,16 @@ public class Scr_Car_Health : MonoBehaviour
     // get ai difficulty setter script component
     Scr_RacerAIDifficultySetter scr_RacerAIDifficultySetter;
 
-    // private string aiDifficulty; // AI difficulty modifier, can be set externally
+    // AI difficulty modifier, can be set externally
     private string aiDifficulty;
+
+    // private boolean to track if the car is currently under EMP effect from an EMP mine
+    private bool isUnderEMPEffect = false;
+
+    // counter to count up, until it it reaches emp duration. Reset to 0 when the car is no longer under EMP effect.
+    private float empEffectCounter = 0f;
+
+    private float resetEmpEffectCounter = 0f; //
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -148,24 +156,28 @@ public class Scr_Car_Health : MonoBehaviour
 
             // since this is an ai car, modify its health based on the ai difficulty modifier
             // easier difficulty means lower health, harder difficulty means higher health, up to its original health value set in the inspector.
+            // also set the emp counter here, so that it lasts longer on easier difficulties, and shorter on harder difficulties.
             if (aiDifficulty == "Easy")
             {
                 carHealth = Mathf.RoundToInt(carHealth * 0.75f); // reduce health by 25%
+                resetEmpEffectCounter = 0f; 
 
             }
             else if (aiDifficulty == "Normal")
             {
                 carHealth = Mathf.RoundToInt(carHealth * 0.9f); // reduce health by 10%
-
+                resetEmpEffectCounter = 1f;
             }
             else if (aiDifficulty == "Hard")
             {
                 // car health remains the same as set in the inspector
+                resetEmpEffectCounter = 2f;
             }
             else 
             {
                 // expert
                 carHealth = Mathf.RoundToInt(carHealth * 1.15f); // increase health by 15%
+                resetEmpEffectCounter = 4.75f;
             }
 
         }
@@ -211,6 +223,18 @@ public class Scr_Car_Health : MonoBehaviour
     void FixedUpdate()
     {
         KinematicCountdown();
+
+        // if under emp effect, count up the empEffectCounter until it reaches the emp duration, then reset the boolean and counter.
+        if (isUnderEMPEffect)
+        {
+            empEffectCounter += Time.fixedDeltaTime;
+            // if the counter reaches the emp duration, reset the boolean and counter
+            if (empEffectCounter >= scr_ItemMineExplosion.GetEMPMineDuration())
+            {
+                isUnderEMPEffect = false;
+                empEffectCounter = resetEmpEffectCounter;
+            }
+        }
 
         // if health is 0, place car back to last checkpoint passed
         if (internalCarHealth <= 0)
@@ -460,7 +484,7 @@ public class Scr_Car_Health : MonoBehaviour
         // if Orbital Ray damage toggle is true, apply damage over time
         if (inMineExplosion)
         {
-            // check if Ion Beam script is assigned
+            // check if Mine Explosion script is assigned
             if (scr_ItemMineExplosion == null)
             {
                 //Debug.Log("Orbital Ray Fire script is null on " + gameObject.name);
@@ -478,45 +502,16 @@ public class Scr_Car_Health : MonoBehaviour
                     return;
                 }
             }
-            /*
-            Vector3 carPosition = new Vector3(0f, 0f, 0f);
 
-            // draw a ray cast from the car origin to the ion beam origin to check line of sight
-            // if this object is a player use car controller to get car origin
-            if (gameObject.CompareTag("Player"))
+            // check if we are in an emp mine
+            // if we are, toggle boolean to track if the car is under EMP effect.
+
+            if (scr_ItemMineExplosion.GetIsEMPMine()) 
             {
-                carPosition = scr_CarController.getCarOrigin();
-            }
-            else
-            {
-                carPosition = scr_CarAISimple.getCarOrigin();
-            }
-
-            Vector3 directionToMineOrigin = scr_ItemMineExplosion.transform.position - carPosition;
-
-            // get distance to car
-            float distanceToCar = directionToMineOrigin.magnitude;
-
-            Ray rayFromCar = new Ray(scr_ItemMineExplosion.transform.position, directionToMineOrigin.normalized);
-
-            if (Physics.Raycast(rayFromCar, out RaycastHit hitInfo, directionToMineOrigin.magnitude))
-            {
-                // if we hit terrain obstacles or outofbounds, return
-                if (hitInfo.collider.gameObject.CompareTag("Obstacle") || hitInfo.collider.gameObject.CompareTag("Terrain")
-                    || hitInfo.collider.gameObject.CompareTag("OutOfBounds") || hitInfo.collider.gameObject.CompareTag("Road"))
-                {
-                    // draw red debug ray
-                    Debug.DrawRay(rayFromCar.origin, rayFromCar.direction * hitInfo.distance, Color.red, 0.2f);
-
-                    //Debug.Log("Orbital Ray line of sight blocked on " + gameObject.name + " by " + hitInfo.collider.gameObject.name);
-
-                    return;
-                }
+                // set isUnderEMPEffect to true
+                isUnderEMPEffect = true;
 
             }
-
-            Debug.DrawRay(rayFromCar.origin, rayFromCar.direction * hitInfo.distance, Color.green, 0.2f);
-            */
 
             // debug log flamethrower hit
             // Debug.Log("Laser hit detected on " + gameObject.name);
@@ -1158,6 +1153,12 @@ public class Scr_Car_Health : MonoBehaviour
             }
         }
         
+    }
+
+    // return if we are under emp effect
+    public bool IsUnderEMPEffect()
+    {
+        return isUnderEMPEffect;
     }
 
 }

@@ -178,6 +178,15 @@ public class CarController : MonoBehaviour
             return;
         }
 
+        // check if we are under EMP effect
+        if (scr_carHealthScript.IsUnderEMPEffect() == true)
+        {
+            // flip move input and steer input
+            moveInput = -Input.GetAxis("Vertical");
+            steerInput = -Input.GetAxis("Horizontal");
+            return;
+        }
+
         moveInput = Input.GetAxis("Vertical");
         steerInput = Input.GetAxis("Horizontal");
     }

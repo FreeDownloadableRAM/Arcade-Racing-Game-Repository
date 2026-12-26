@@ -17,8 +17,6 @@ public class Scr_Player_Item_Behaviour : MonoBehaviour
         // get the item handler component
         scr_ItemHandler = GetComponent<Scr_Item_Handler>();
 
-        
-
         // get item held
         itemHeld = scr_ItemHandler.getItemHeld();
 
@@ -52,6 +50,11 @@ public class Scr_Player_Item_Behaviour : MonoBehaviour
             if (itemHeld == "Mine")
             {
                 scr_ItemHandler.UseItemMine();
+            }
+
+            if (itemHeld == "EMP Mine")
+            {
+                scr_ItemHandler.UseItemMineEMP();
             }
 
             if (itemHeld == "Health Pack") 

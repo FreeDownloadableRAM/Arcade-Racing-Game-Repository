@@ -68,6 +68,9 @@ public class Scr_Item_Handler : MonoBehaviour
     // Mine object reference
     [SerializeField] private GameObject mineItemPrefab;
 
+    // EMP Mine object reference
+    [SerializeField] private GameObject mineEMPItemPrefab;
+
     // orbital ray object reference
     [SerializeField] private GameObject orbitalRayPrefab;
 
@@ -374,6 +377,12 @@ public class Scr_Item_Handler : MonoBehaviour
                     {
                         // give item to player
                         itemHeld = "Ghosts"; // Ghost Balls
+
+                    }
+                    else if (randomItem < 0.8f)
+                    {
+                        // give item to player
+                        itemHeld = "EMP Mine"; // EMP Mine
 
                     }
                     else if (randomItem < 0.85f)
@@ -1009,6 +1018,34 @@ public class Scr_Item_Handler : MonoBehaviour
 
         // create the mine object behind the car
         GameObject mineObject = Instantiate(mineItemPrefab, spawnPosition, spawnRotation);
+
+        // clear item held
+        clearItemHeld();
+    }
+
+    // Mine use function
+    public void UseItemMineEMP()
+    {
+        // Create object and place it behind the car
+        // get car position
+        Vector3 carPosition = transform.position;
+
+        // get car forward direction
+        Vector3 carForward = transform.forward;
+
+        // get car rotation angle
+        Quaternion carRotation = transform.rotation;
+
+        // calculate spawn position for rocket (in front of car)
+        //Vector3 spawnPosition = carPosition + (carForward * rocketSpawnOffset) + scr_CarAISimple.getCarOrigin(); // adjust offsets as needed
+
+        Vector3 spawnPosition = carPosition - (carForward * rocketSpawnOffset) + transform.up * rocketSpawnHeightOffset; // adjust offsets as needed
+
+        // set object rotation to match car rotation
+        Quaternion spawnRotation = carRotation;
+
+        // create the mine object behind the car
+        GameObject mineEMPObject = Instantiate(mineEMPItemPrefab, spawnPosition, spawnRotation);
 
         // clear item held
         clearItemHeld();
