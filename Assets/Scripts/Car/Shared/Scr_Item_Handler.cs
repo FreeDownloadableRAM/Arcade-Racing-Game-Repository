@@ -128,6 +128,12 @@ public class Scr_Item_Handler : MonoBehaviour
     // is this car a player or ai?
     [SerializeField] private bool isPlayerCar = false;
 
+    // item pick up cool down, so we dont get two items if we instantly use one while inside a box and its disappearing
+    [SerializeField] private float itemPickUpCoolDown = 0.5f; // 0.5 seconds default
+    private float itemPickUpCoolDownTimer = 0.0f; // timer to track item pick up cool down
+
+    private bool canPickUpItem = true; // flag to track if the car can pick up an item
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -183,7 +189,6 @@ public class Scr_Item_Handler : MonoBehaviour
         // set racer to this game object
         Racer = gameObject;
 
-        
     }
 
     // fixed update
@@ -307,13 +312,25 @@ public class Scr_Item_Handler : MonoBehaviour
         // thats the value of the racer that the homing target should be heading towards.
         position = scr_raceCheckpointsScript.GetRacerPosition(Racer);
 
+        // if we cant pick up item, count down item pick up cool down timer
+        if (!canPickUpItem)
+        {
+            itemPickUpCoolDownTimer -= Time.fixedDeltaTime;
 
+            if (itemPickUpCoolDownTimer <= 0.0f)
+            {
+                canPickUpItem = true;
+                itemPickUpCoolDownTimer = itemPickUpCoolDown; // reset timer
+            }
+        }
+        
     }
 
 
     // on collision with item box, give item to player
     private void OnTriggerEnter(Collider other)
     {
+        
         // if we collide with an item box
         if (other.gameObject.CompareTag("ItemBox"))
         {
@@ -327,6 +344,13 @@ public class Scr_Item_Handler : MonoBehaviour
                 // check if we arent holding an item already
                 if (itemHeld == "None")
                 {
+                    // check if item pick up cool down timer is above 0, if so, return and do nothing
+                    if (!canPickUpItem)
+                    {
+                        // do nothing
+                        return;
+                    }
+
                     // we can collect item
                     // generate random number from 0 to 1
                     float randomItem = Random.Range(0f, 1f);
@@ -401,6 +425,14 @@ public class Scr_Item_Handler : MonoBehaviour
                         // give health pack to player
                         itemHeld = "Health Pack"; // health pack
                     }
+
+                    
+
+                    // set can pick up item to false, so we dont pick up another item while inside the box and its disappearing
+                    canPickUpItem = false;
+
+                    
+
                 }
                 
                 // debug log if we hit an item box

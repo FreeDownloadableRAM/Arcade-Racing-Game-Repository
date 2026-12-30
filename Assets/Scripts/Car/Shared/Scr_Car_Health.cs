@@ -228,12 +228,27 @@ public class Scr_Car_Health : MonoBehaviour
         if (isUnderEMPEffect)
         {
             empEffectCounter += Time.fixedDeltaTime;
-            // if the counter reaches the emp duration, reset the boolean and counter
-            if (empEffectCounter >= scr_ItemMineExplosion.GetEMPMineDuration())
+
+            // check if scr_ItemMineExplosion is assigned, if not, use default emp duration of 5 seconds
+            if (scr_ItemMineExplosion == null)
             {
-                isUnderEMPEffect = false;
-                empEffectCounter = resetEmpEffectCounter;
+                // Debug.LogWarning("scr_ItemMineExplosion is not assigned on " + gameObject.name + ". Using default EMP duration of 5 seconds.");
+                if (empEffectCounter >= 5f)
+                {
+                    isUnderEMPEffect = false;
+                    empEffectCounter = resetEmpEffectCounter;
+                }
             }
+            else
+            {
+                // if the counter reaches the emp duration, reset the boolean and counter
+                if (empEffectCounter >= scr_ItemMineExplosion.GetEMPMineDuration())
+                {
+                    isUnderEMPEffect = false;
+                    empEffectCounter = resetEmpEffectCounter;
+                }
+            }
+
         }
 
         // if health is 0, place car back to last checkpoint passed
