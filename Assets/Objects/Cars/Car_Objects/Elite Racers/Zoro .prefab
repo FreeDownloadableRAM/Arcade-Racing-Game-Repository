@@ -23291,8 +23291,8 @@ MonoBehaviour:
   rigidBody: {fileID: 7054279228334555299}
   raycastCarWidth: {x: 1.35, y: 0, z: 0}
   targetPosition: {x: 0, y: 0, z: 0}
-  raySteerAroundAngleIncrement: 2.5
-  raySteerAroundNumberOfAngleIncrements: 24
+  raySteerAroundAngleIncrement: 2.25
+  raySteerAroundNumberOfAngleIncrements: 36
   steeringAngleThreshold: 2.5
   obstacleVisionDistance: 12
   obstacleBaseVisionDistance: 2.25
@@ -23318,6 +23318,8 @@ MonoBehaviour:
   rayAngleForwardLFM: -22.5
   brakeZoneTargetSpeedModifier: 1.12
   aiDifficulty: 
+  isEliteRacer: 1
+  isCustomRacer: 1
 --- !u!114 &6084985415964344334
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23583,6 +23585,7 @@ MonoBehaviour:
   shockBeamItemFirePrefab: {fileID: 4384380730588114425, guid: 99d6b7d13e1040d428ddda49e3648579, type: 3}
   beamSpawnHeightOffset: 0.25
   isPlayerCar: 0
+  itemPickUpCoolDown: 0.5
 --- !u!114 &4172769458865381059
 MonoBehaviour:
   m_ObjectHideFlags: 0

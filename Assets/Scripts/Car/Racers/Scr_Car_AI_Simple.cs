@@ -177,6 +177,16 @@ public class CarAISimple : MonoBehaviour
     // get item handler to modify ai behavior when we have an item / are using one
     private Scr_Item_Handler scrItemHandler; // Reference to the item handler script
 
+    // is this racer an elite racer?
+    [SerializeField] private bool isEliteRacer = false; // Is this racer an elite racer?
+
+    // is this racer a custom / story racer?
+    [SerializeField] private bool isCustomRacer = false; // Is this racer a custom / story racer?
+
+    // racer name list, we pick a random name from this list for the ai racer if it is not an elite or custom racer
+    // and assign it to this gameobject's name, so we can identify it in the scene and in the hierarchy
+    private List<string> aiRacerNameList = new List<string>() { "Racer1", "Racer2", "Racer3"}; // List of AI racer names to choose from
+
     private void Awake()
     {
         carControllerAI = GetComponent<CarControllerAI>();
@@ -243,6 +253,30 @@ public class CarAISimple : MonoBehaviour
         else if (aiDifficulty == "Expert")
         {
             brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * 1.0f; // 100% of the original target speed
+        }
+
+        // get racer name list from text file
+        aiRacerNameList.Clear();
+        aiRacerNameList.AddRange(System.IO.File.ReadAllLines(Application.dataPath + "/Scripts/Car/Racers/AI_Racer_Names.txt")); // Load the AI racer names from the text file into the list
+        // store those strings into aiRacerNameList
+
+        // set this gameobject's name to a random name from the list, if it is not an elite or custom racer
+        if (isEliteRacer == false && isCustomRacer == false)
+        {
+            gameObject.name = aiRacerNameList[Random.Range(0, aiRacerNameList.Count)]; // Set the gameobject's name to a random name from the list
+
+            // since we are a random racer, we can alter racer behaviour slightly to make it more random, such as altering the brake zone target speed modifier slightly
+            // Alter the brake zone target speed modifier slightly to make it more random, between 95% and 102% of the original value after difficulty adjustments
+            brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * Random.Range(0.95f, 1.02f);
+
+            // adjust steering angle threshold, to make it more random, between 0.9 and 1.1 of the original value
+            // the lower the value, the more sensitive the steering will be, and the higher the value, the less sensitive the steering will be
+            steeringAngleThreshold = steeringAngleThreshold * Random.Range(0.9f, 1.1f);
+
+            // round these to 2 decimal places for better readability
+            brakeZoneTargetSpeedModifier = Mathf.Round(brakeZoneTargetSpeedModifier * 100f) / 100f; // Round to 2 decimal places
+            steeringAngleThreshold = Mathf.Round(steeringAngleThreshold * 100f) / 100f; // Round to 2 decimal places
+
         }
 
     }

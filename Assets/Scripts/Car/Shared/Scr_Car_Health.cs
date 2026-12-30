@@ -851,6 +851,17 @@ public class Scr_Car_Health : MonoBehaviour
                 // get componenet
                 scr_ItemMineExplosion = collision.gameObject.GetComponent<Scr_Item_Mine_Explode>();
 
+                // only give upwards force if shield is inactive
+                if (scr_itemHandler != null)
+                {
+                    if (scr_itemHandler.IsShieldActive())
+                    {
+                        //Debug.Log("Shield is active on " + gameObject.name);
+                        // if shield is active, do not apply collision damage
+                        return;
+                    }
+                }
+
                 // add force to the car rigidbody to simulate explosion force, into the sky (using the vector.up)
                 // add upward force to the car
                 ForceMode forceMode = ForceMode.Impulse;

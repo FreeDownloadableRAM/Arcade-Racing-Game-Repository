@@ -142,4 +142,9 @@ public class scr_My_Race_Progress : MonoBehaviour
         return currentLap;
     }
 
+    // get the race track object we reference here
+    public GameObject GetRaceTrackObject()
+    {
+        return RaceTrackObject;
+    }
 }
