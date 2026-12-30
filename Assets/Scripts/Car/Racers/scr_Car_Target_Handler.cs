@@ -244,6 +244,14 @@ public class scr_Car_Target_Handler : MonoBehaviour
                 AIMovementTarget = nextCheckpoint;
 
             }
+            // check that the chase target is on the same checkpoint as us, if not, do not chase it.
+            else if (chaseTarget.GetComponent<scr_My_Race_Progress>().nextCheckpointIndex != MyRaceProgress.nextCheckpointIndex)
+            {
+                // this is to avoid chasing a target that is on a different checkpoint than us, which would cause the ai to go off track and lose time.
+                // especially at intersections, where another ai ahead of us may be going a different direction than us, and we would hard turn to chase it, losing time and possibly going off track.
+                Transform nextCheckpoint = MyRaceProgress.RaceCheckpointTransforms[MyRaceProgress.nextCheckpointIndex];
+                AIMovementTarget = nextCheckpoint;
+            }
             else 
             {
                 // set our ai movement target to the transform of the target we are chasing
@@ -298,6 +306,12 @@ public class scr_Car_Target_Handler : MonoBehaviour
         }
         else 
         {
+            // if we are on easy difficulty, we never chase under any circumstances, so we just return here and dont chase.
+            if (aiDifficulty == "Easy")
+            {
+                return;
+            }
+
             // we have an item, check if its an offensive item that we have to aim with
             // if so, enter chase state
             if (itemHandler.getItemHeld() == "Rocket" || itemHandler.getItemHeld() == "Laser" || itemHandler.getItemHeld() == "Ion Beam")

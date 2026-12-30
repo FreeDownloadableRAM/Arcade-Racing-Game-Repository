@@ -61,7 +61,7 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.4
+  m_Radius: 0.45
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &8474226012730048323
 MonoBehaviour:
@@ -79,5 +79,5 @@ MonoBehaviour:
   MineExplosionEffectObject: {fileID: 7658243164548410609, guid: 547558a5b3cf9ac488ed26791b5caacf, type: 3}
   mineDPS: 80
   isEMPMine: 1
-  empDuration: 3
+  empDuration: 5
   mineExplosionForce: 0

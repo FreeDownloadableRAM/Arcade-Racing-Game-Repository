@@ -177,7 +177,7 @@ public class Scr_Car_Health : MonoBehaviour
             {
                 // expert
                 carHealth = Mathf.RoundToInt(carHealth * 1.15f); // increase health by 15%
-                resetEmpEffectCounter = 2.75f;
+                resetEmpEffectCounter = 3f;
             }
 
         }
@@ -233,7 +233,7 @@ public class Scr_Car_Health : MonoBehaviour
             if (scr_ItemMineExplosion == null)
             {
                 Debug.LogWarning("scr_ItemMineExplosion is not assigned on " + gameObject.name + ". Using default EMP duration of 5 seconds.");
-                if (empEffectCounter >= 3f)
+                if (empEffectCounter >= 5f)
                 {
                     isUnderEMPEffect = false;
                     empEffectCounter = resetEmpEffectCounter;
@@ -270,6 +270,13 @@ public class Scr_Car_Health : MonoBehaviour
 
                 // place nav mesh agent on baked nav mesh
                 navMeshAgent.Warp(transform.position);
+            }
+
+            // turn emp effect off if it is on and reset its timer
+            if (isUnderEMPEffect) 
+            {
+                isUnderEMPEffect = false;
+                empEffectCounter = resetEmpEffectCounter;
             }
 
         }
