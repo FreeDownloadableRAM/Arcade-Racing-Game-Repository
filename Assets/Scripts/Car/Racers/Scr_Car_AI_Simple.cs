@@ -266,12 +266,12 @@ public class CarAISimple : MonoBehaviour
             gameObject.name = aiRacerNameList[Random.Range(0, aiRacerNameList.Count)]; // Set the gameobject's name to a random name from the list
 
             // since we are a random racer, we can alter racer behaviour slightly to make it more random, such as altering the brake zone target speed modifier slightly
-            // Alter the brake zone target speed modifier slightly to make it more random, between 95% and 102% of the original value after difficulty adjustments
-            brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * Random.Range(0.95f, 1.02f);
+            // Alter the brake zone target speed modifier slightly to make it more random, between 95% and 105% of the original value after difficulty adjustments
+            brakeZoneTargetSpeedModifier = brakeZoneTargetSpeedModifier * Random.Range(0.95f, 1.05f);
 
-            // adjust steering angle threshold, to make it more random, between 0.9 and 1.1 of the original value
+            // adjust steering angle threshold, to make it more random, between 0.8 and 1.1 of the original value
             // the lower the value, the more sensitive the steering will be, and the higher the value, the less sensitive the steering will be
-            steeringAngleThreshold = steeringAngleThreshold * Random.Range(0.9f, 1.1f);
+            steeringAngleThreshold = steeringAngleThreshold * Random.Range(0.8f, 1.1f);
 
             // round these to 2 decimal places for better readability
             brakeZoneTargetSpeedModifier = Mathf.Round(brakeZoneTargetSpeedModifier * 100f) / 100f; // Round to 2 decimal places

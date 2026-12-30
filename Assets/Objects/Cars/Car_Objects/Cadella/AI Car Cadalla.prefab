@@ -2513,7 +2513,7 @@ GameObject:
   - component: {fileID: 7586944838657144964}
   m_Layer: 9
   m_Name: Car Wheels Colliders
-  m_TagString: Untagged
+  m_TagString: Cars
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4994,7 +4994,7 @@ GameObject:
   - component: {fileID: 5242958829017779395}
   m_Layer: 9
   m_Name: FR_Wheel_C
-  m_TagString: Untagged
+  m_TagString: Cars
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -5287,6 +5287,8 @@ MonoBehaviour:
   rayAngleForwardLFM: -22.5
   brakeZoneTargetSpeedModifier: 0.8
   aiDifficulty: 
+  isEliteRacer: 0
+  isCustomRacer: 0
 --- !u!114 &3783787738996263773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5552,6 +5554,7 @@ MonoBehaviour:
   shockBeamItemFirePrefab: {fileID: 4384380730588114425, guid: 99d6b7d13e1040d428ddda49e3648579, type: 3}
   beamSpawnHeightOffset: 0.25
   isPlayerCar: 0
+  itemPickUpCoolDown: 0.5
 --- !u!114 &2726170461801355236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10461,7 +10464,7 @@ GameObject:
   - component: {fileID: 4547837857850642293}
   m_Layer: 9
   m_Name: FL_Wheel_C
-  m_TagString: Untagged
+  m_TagString: Cars
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -17789,7 +17792,7 @@ GameObject:
   - component: {fileID: 9170898541858796765}
   m_Layer: 9
   m_Name: BR_Wheel_C
-  m_TagString: Untagged
+  m_TagString: Cars
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -28504,7 +28507,7 @@ GameObject:
   - component: {fileID: 1838111918674412591}
   m_Layer: 9
   m_Name: BL_Wheel_C
-  m_TagString: Untagged
+  m_TagString: Cars
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

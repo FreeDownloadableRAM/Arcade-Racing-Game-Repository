@@ -79,5 +79,5 @@ MonoBehaviour:
   MineExplosionEffectObject: {fileID: 7658243164548410609, guid: 547558a5b3cf9ac488ed26791b5caacf, type: 3}
   mineDPS: 80
   isEMPMine: 1
-  empDuration: 5
+  empDuration: 3
   mineExplosionForce: 0

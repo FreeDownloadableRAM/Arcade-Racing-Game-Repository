@@ -177,7 +177,7 @@ public class Scr_Car_Health : MonoBehaviour
             {
                 // expert
                 carHealth = Mathf.RoundToInt(carHealth * 1.15f); // increase health by 15%
-                resetEmpEffectCounter = 4.75f;
+                resetEmpEffectCounter = 2.75f;
             }
 
         }
@@ -232,8 +232,8 @@ public class Scr_Car_Health : MonoBehaviour
             // check if scr_ItemMineExplosion is assigned, if not, use default emp duration of 5 seconds
             if (scr_ItemMineExplosion == null)
             {
-                // Debug.LogWarning("scr_ItemMineExplosion is not assigned on " + gameObject.name + ". Using default EMP duration of 5 seconds.");
-                if (empEffectCounter >= 5f)
+                Debug.LogWarning("scr_ItemMineExplosion is not assigned on " + gameObject.name + ". Using default EMP duration of 5 seconds.");
+                if (empEffectCounter >= 3f)
                 {
                     isUnderEMPEffect = false;
                     empEffectCounter = resetEmpEffectCounter;
