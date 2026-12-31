@@ -37,7 +37,7 @@ public class Scr_Item_Mine : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         // check if the other object has a tag of "Player" or "Cop" or "AI"
-        if (other.CompareTag("Player") || other.CompareTag("Cop") || other.CompareTag("AI") || other.CompareTag("Untagged"))
+        if (other.CompareTag("Player") || other.CompareTag("Cop") || other.CompareTag("AI") || other.CompareTag("Untagged") || other.CompareTag("Cars"))
         {
             // run the mine activation function
             activateMine();
@@ -48,7 +48,7 @@ public class Scr_Item_Mine : MonoBehaviour
     private void OnCollisionEnter(Collision collision)
     {
         // check if the other object has a tag of "Player" or "Cop" or "AI"
-        if (collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Cop") || collision.gameObject.CompareTag("AI") || collision.gameObject.CompareTag("Untagged"))
+        if (collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Cop") || collision.gameObject.CompareTag("AI") || collision.gameObject.CompareTag("Untagged") || collision.gameObject.CompareTag("Cars"))
         {
             // run the mine activation function
             activateMine();
@@ -70,6 +70,5 @@ public class Scr_Item_Mine : MonoBehaviour
         Destroy(gameObject);
 
     }
-
 
 }

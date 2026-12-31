@@ -84,7 +84,7 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.5196991, y: 0.29882812, z: 1.5531311}
+  m_Size: {x: 1.2, y: 0.3, z: 1.2}
   m_Center: {x: 0.021949768, y: 0.13679504, z: -0.02909851}
 --- !u!114 &1688942746209529020
 MonoBehaviour:
@@ -110,7 +110,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4302179070363605428}
   - component: {fileID: 991262559531041746}
-  m_Layer: 8
+  m_Layer: 18
   m_Name: Activation Zone Trigger
   m_TagString: Mines
   m_Icon: {fileID: 0}
@@ -142,16 +142,16 @@ BoxCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 73216
+    m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 32956919
+    m_Bits: 4202496
   m_LayerOverridePriority: 0
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 1.5, y: 3, z: 1.5}
+  m_Size: {x: 2, y: 3, z: 2}
   m_Center: {x: 0, y: 1.112381, z: 0}
 --- !u!1 &5798853553173689176
 GameObject:

@@ -5285,7 +5285,7 @@ MonoBehaviour:
   rayAngleForwardFLM: -7.5
   rayAngleForwardRFM: 22.5
   rayAngleForwardLFM: -22.5
-  brakeZoneTargetSpeedModifier: 0.8
+  brakeZoneTargetSpeedModifier: 0.95
   aiDifficulty: 
   isEliteRacer: 0
   isCustomRacer: 0

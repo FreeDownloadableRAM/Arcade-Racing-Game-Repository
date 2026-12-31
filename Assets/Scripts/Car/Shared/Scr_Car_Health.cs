@@ -420,7 +420,7 @@ public class Scr_Car_Health : MonoBehaviour
         // if Orbital Ray damage toggle is true, apply damage over time
         if (inOrbitalRay)
         {
-            // check if Ion Beam script is assigned
+            // check if Orbital Ray script is assigned
             if (scr_ItemOrbitalRayFire == null)
             {
                 //Debug.Log("Orbital Ray Fire script is null on " + gameObject.name);
@@ -439,6 +439,8 @@ public class Scr_Car_Health : MonoBehaviour
                 }
             }
 
+            /*
+             
             Vector3 carPosition = new Vector3(0f, 0f, 0f);
 
             // draw a ray cast from the car origin to the ion beam origin to check line of sight
@@ -474,8 +476,10 @@ public class Scr_Car_Health : MonoBehaviour
                 }
 
             }
-
+            
             Debug.DrawRay(rayFromCar.origin, rayFromCar.direction * hitInfo.distance, Color.green, 0.2f);
+
+            */
 
             // debug log flamethrower hit
             // Debug.Log("Laser hit detected on " + gameObject.name);
@@ -483,8 +487,9 @@ public class Scr_Car_Health : MonoBehaviour
             // get damage amount from Orbital Ray script
             int orbitalRayDamage = scr_ItemOrbitalRayFire.GetOrbitalRayDPS();
 
-            // calculate damage per fixed update frame
-            orbitalRayDamage = Mathf.RoundToInt(orbitalRayDamage * Time.fixedDeltaTime);
+            // calculate damage per fixed update frame and clamp it to do a minimum damage of 1 per frame
+            orbitalRayDamage = Mathf.Clamp(Mathf.RoundToInt(orbitalRayDamage * Time.fixedDeltaTime), 1,2000);
+
 
             // subtract rocket damage from car health
             internalCarHealth -= Mathf.RoundToInt(orbitalRayDamage);
